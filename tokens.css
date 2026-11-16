@@ -1,0 +1,86 @@
+/* fonts.css */
+/* Webfonts. Substitution flagged in readme.md: the source posters' fonts were not
+   supplied as files, so the nearest Google Fonts matches are used. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+
+/* colors.css */
+:root{
+/* base — cream / parchment */
+--cream-1:#FBF4EA;--cream-2:#F6EADB;--cream-3:#EFDFCB;--cream-4:#E4CFB6;
+/* base — brown / ink */
+--brown-1:#8A6A4B;--brown-2:#6B4A33;--brown-3:#4A2A1C;--brown-4:#3A1E16;
+/* base — dark ground (warm near-black of the posters) */
+--dark-1:#241B16;--dark-2:#1C1511;--dark-3:#17110E;--dark-4:#0F0B09;
+/* base — maroon (the shield) and gold (rules, eyebrow labels) */
+--maroon-1:#7A2A28;--maroon-2:#5C1512;--maroon-3:#43100E;
+--gold-1:#C39A63;--gold-2:#A8763E;--gold-3:#8A5F2E;
+
+/* semantic — light surfaces */
+--surface-page:var(--cream-2);
+--surface-raised:var(--cream-1);
+--surface-sunken:var(--cream-3);
+--text-body:var(--brown-2);
+--text-heading:var(--brown-4);
+--text-muted:var(--brown-1);
+--text-accent:var(--maroon-2);
+--label:var(--gold-3);
+--rule:var(--cream-4);
+--rule-strong:var(--gold-2);
+
+/* semantic — dark surfaces (silence, prayer, quotes) */
+--surface-dark:var(--dark-3);
+--surface-dark-raised:var(--dark-1);
+--text-on-dark:#F3E7D6;
+--text-on-dark-muted:#B9A793;
+--label-on-dark:var(--gold-1);
+--rule-on-dark:rgba(243,231,214,.18);
+
+/* semantic — interactive */
+--action-bg:var(--maroon-2);
+--action-fg:var(--cream-1);
+--action-bg-hover:var(--maroon-1);
+--action-quiet-border:var(--brown-1);
+--focus-ring:var(--gold-2);
+--link:var(--maroon-2);
+--link-hover:var(--maroon-1);
+}
+
+/* typography.css */
+:root{
+--font-display:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+--font-text:"EB Garamond",Garamond,"Times New Roman",serif;
+
+/* display — the italic voice of the posters */
+--display-1:clamp(34px,4vw,52px); /* @kind font */
+--display-1-lh:1.05; /* @kind other */
+--display-2:clamp(26px,2.6vw,36px); /* @kind font */
+--display-2-lh:1.12; /* @kind other */
+--display-3:clamp(20px,1.8vw,26px); /* @kind font */
+--display-3-lh:1.2; /* @kind other */
+
+/* text */
+--body-lg:18px;
+--body-lg-lh:1.55; /* @kind other */
+--body:17px;
+--body-lh:1.6; /* @kind other */
+--body-sm:15px;
+--body-sm-lh:1.6; /* @kind other */
+
+/* eyebrow / small-caps labels — wide tracking, always uppercase */
+--label-size:13px;--label-tracking:.24em;
+--label-size-sm:11px;--label-tracking-sm:.2em;
+
+--display-tracking:-.01em;
+}
+
+/* spacing.css */
+:root{
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;
+--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:144px;
+--measure:34ch;--measure-wide:60ch;
+--page-max:1180px;
+--page-gutter:clamp(24px,5vw,72px); /* @kind spacing */
+--radius-0:0px;--radius-1:2px;--radius-2:4px;
+--rule-hair:1px;
+}
+
