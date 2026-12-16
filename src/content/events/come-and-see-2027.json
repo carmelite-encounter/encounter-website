@@ -1,0 +1,23 @@
+{
+  "order": 2,
+  "title": "Come and See Weekend",
+  "subtitle": "For men discerning Carmelite life",
+  "type": "Retreat",
+  "start": null,
+  "end": null,
+  "dateLabel": "[Dates TBC] · 2027",
+  "time": "Friday evening – Sunday lunch",
+  "venue": "Carmelite Priory, Boars Hill",
+  "address": "Boars Hill, Oxford OX1 5HB",
+  "online": false,
+  "description": "[Placeholder] A weekend sharing the prayer and community life of the Friars, with space to ask questions about a vocation.",
+  "image": "/images/events/IMG-20230926-WA0016-1-1024x768.jpg",
+  "cost": "Free",
+  "bookingUrl": "#/contact",
+  "bookingLabel": "Speak to the vocations director",
+  "contact": "vocations@carmelite.org.uk",
+  "vocations": true,
+  "agenda": [],
+  "travel": "",
+  "faqs": []
+}

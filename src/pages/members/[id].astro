@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import QuoteBlock from '../../components/QuoteBlock.astro';
 import { CONTACT, MEMBERS } from '../../lib/site.js';
 
 export function getStaticPaths() {
@@ -25,7 +26,14 @@ const email = member.email || CONTACT.email;
       </div>
       <div class="stack">
         <h1 class="display display-2" style="font-weight:300">{member.name}</h1>
-        <p style="margin:0;font-size:var(--body-lg);line-height:var(--body-lg-lh)">{member.bio}</p>
+        <p style="margin:0;font-size:var(--body-lg);line-height:var(--body-lg-lh)">{member.bio}</p>{member.reflection && <QuoteBlock tone="light" quote={member.reflection} cite="In their own words" />}{member.involved?.length > 0 && (
+          <div>
+            <p class="kicker" style="margin:0 0 var(--space-3)">Involved in</p>
+            <div class="chips">
+              {member.involved.map((item) => <span class="chip">{item}</span>)}
+            </div>
+          </div>
+        )}
         <p style="margin:0">
           <a class="big" href={`mailto:${email}`} style="font-family:var(--font-display);font-size:clamp(18px, 2vw, 22px);line-height:1.25;text-decoration:none">{email}</a>
         </p>

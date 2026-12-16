@@ -1,0 +1,65 @@
+{
+  "order": 1,
+  "title": "Advent Day Retreat",
+  "subtitle": "Prepare him room",
+  "type": "Retreat",
+  "start": "2026-12-05",
+  "end": "2026-12-05",
+  "dateLabel": "Saturday 5 December 2026 [date TBC]",
+  "time": "10.00am – 4.00pm [TBC]",
+  "venue": "Carmelite Priory, Boars Hill",
+  "address": "Boars Hill, Oxford OX1 5HB",
+  "online": false,
+  "description": "A quiet day for young adults to slow down before Christmas — prayer, silence, the sacraments and good company with the Friars.",
+  "image": "/images/events/IMG-20231010-WA0005-1.jpg",
+  "cost": "Free",
+  "bookingUrl": "#",
+  "bookingLabel": "Reserve your place",
+  "contact": "encounter@carmelite.org.uk",
+  "vocations": true,
+  "agenda": [
+    {
+      "time": "10.00",
+      "item": "Welcome and opening session"
+    },
+    {
+      "time": "10.45",
+      "item": "Group sharing"
+    },
+    {
+      "time": "11.30",
+      "item": "Confession and Adoration"
+    },
+    {
+      "time": "12.15",
+      "item": "Mass"
+    },
+    {
+      "time": "13.15",
+      "item": "Lunch together"
+    },
+    {
+      "time": "14.30",
+      "item": "Talk and silent prayer"
+    },
+    {
+      "time": "16.00",
+      "item": "Closing blessing"
+    }
+  ],
+  "travel": "[Nearest station, bus routes and parking — to be confirmed.] Need a lift? Register, then email us and we’ll try to organise one.",
+  "faqs": [
+    {
+      "q": "Do I need to have been on a retreat before?",
+      "a": "Not at all. The day is designed for anyone, whatever stage you are at in faith."
+    },
+    {
+      "q": "What should I bring?",
+      "a": "Comfortable clothes, a notebook if you like to write, and something to share at lunch [TBC]."
+    },
+    {
+      "q": "Is there a cost?",
+      "a": "The day is free. Donations towards the running of Encounter are always welcome."
+    }
+  ]
+}

@@ -1,18 +1,11 @@
+import contactSettings from '../content/settings/contact.json';
+import safeguardingSettings from '../content/settings/safeguarding.json';
 import {
-  CONTACT,
   EVENT_TYPES,
-  EVENTS,
-  PAST_IDS,
-  GROUPS,
   RESOURCE_TYPES,
-  RESOURCES,
   ROLES,
   HOUSES,
-  MEMBERS,
-  PROFILE_EXTRA,
   POLICY_CATEGORIES,
-  POLICIES,
-  SAFEGUARDING,
   SAINTS,
   PATHWAYS,
   STAGES,
@@ -21,21 +14,36 @@ import {
   VOCATION_PAGES,
 } from '../../content/site-data.js';
 
+const eventFiles = import.meta.glob('../content/events/*.json', { eager: true });
+const policyFiles = import.meta.glob('../content/policies/*.json', { eager: true });
+const memberFiles = import.meta.glob('../content/members/*.json', { eager: true });
+const groupFiles = import.meta.glob('../content/groups/*.json', { eager: true });
+const resourceFiles = import.meta.glob('../content/resources/*.json', { eager: true });
+
+function idFrom(filePath) {
+  return filePath.split(/[/\\]/).pop().replace(/\.json$/, '');
+}
+
+function load(files) {
+  return Object.entries(files)
+    .map(([filePath, mod]) => ({ ...(mod.default ?? mod), id: idFrom(filePath) }))
+    .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+}
+
+export const CONTACT = contactSettings;
+export const SAFEGUARDING = safeguardingSettings;
+export const EVENTS = load(eventFiles).map(({ order, ...event }) => event);
+export const POLICIES = load(policyFiles);
+export const MEMBERS = load(memberFiles);
+export const GROUPS = load(groupFiles);
+export const RESOURCES = load(resourceFiles);
+
 export {
-  CONTACT,
   EVENT_TYPES,
-  EVENTS,
-  PAST_IDS,
-  GROUPS,
   RESOURCE_TYPES,
-  RESOURCES,
   ROLES,
   HOUSES,
-  MEMBERS,
-  PROFILE_EXTRA,
   POLICY_CATEGORIES,
-  POLICIES,
-  SAFEGUARDING,
   SAINTS,
   PATHWAYS,
   STAGES,
@@ -102,10 +110,10 @@ export const CARMELITE_NAV = [
   { id: 'deeper', label: 'Go deeper' },
 ];
 
-/** An event is past once its end date (or start, if there is no end) has passed. Undated events stay upcoming unless listed in PAST_IDS. */
+/** An event is past once its end date (or start, if there is no end) has passed. Undated events stay upcoming unless marked past. */
 export function isPast(event, now = new Date()) {
   const end = event.end || event.start;
-  if (!end) return PAST_IDS.includes(event.id);
+  if (!end) return event.past === true;
   return new Date(`${end}T23:59:59`) < now;
 }
 

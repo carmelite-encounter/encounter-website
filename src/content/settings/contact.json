@@ -1,0 +1,27 @@
+{
+  "email": "encounter@carmelite.org.uk",
+  "whatsapp": "+44 7933 765367",
+  "whatsappUrl": "https://wa.me/447933765367",
+  "vocationsEmails": [
+    "vocations@carmelite.org.uk",
+    "vocations@ocd.ie"
+  ],
+  "vocationsPhone": "+44 7884 575767",
+  "socials": [
+    {
+      "label": "Instagram",
+      "handle": "@carmelite_encounters",
+      "href": "https://www.instagram.com/carmelite_encounters/"
+    },
+    {
+      "label": "TikTok",
+      "handle": "@carmelite_encounters",
+      "href": "https://www.tiktok.com/@carmelite_encounters"
+    },
+    {
+      "label": "YouTube",
+      "handle": "@carmeliteencounters",
+      "href": "https://www.youtube.com/@carmeliteencounters"
+    }
+  ]
+}
