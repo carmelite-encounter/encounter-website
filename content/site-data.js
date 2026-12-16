@@ -10,13 +10,18 @@ export const NAV = [
   { key: 'contact', label: 'Contact', href: '#/contact' },
 ];
 
+// Keep in sync with the Events “Type” options in public/admin/config.yml.
 export const EVENT_TYPES = ['Retreat', 'Festival', 'Pilgrimage', 'Living Flame Group', 'Talk/Course', 'Social'];
 
+// Keep in sync with the Resources “Type” options in public/admin/config.yml.
 export const RESOURCE_TYPES = ['Video series', 'Books', 'Articles', 'Downloads', 'Podcast', 'Magazine'];
 
+// Keep in sync with the Members “Role” options in public/admin/config.yml.
 export const ROLES = ['Friar', 'In formation', 'Secular Carmelite', 'Encounter team'];
+// Keep in sync with the Members “House” options in public/admin/config.yml.
 export const HOUSES = ['Boars Hill, Oxford', 'Kensington, London', 'Gerrards Cross', 'Ireland'];
 
+// Keep in sync with the Policies “Category” options in public/admin/config.yml.
 export const POLICY_CATEGORIES = ['Safeguarding', 'Codes of Conduct'];
 
 export const SAINTS = [

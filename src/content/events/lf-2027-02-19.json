@@ -1,6 +1,6 @@
 {
   "order": 17,
-  "title": "Living Flame: The World",
+  "title": "The World · The Little Nothing",
   "subtitle": "The Little Nothing · St Mary of Jesus Crucified",
   "type": "Living Flame Group",
   "start": "2027-02-19",
@@ -11,11 +11,14 @@
   "address": "Kensington, London W8 4BB",
   "online": false,
   "description": "Humility is not low self-esteem. What the difference is, and why it matters.",
+  "image": "",
   "cost": "",
   "bookingUrl": "https://wa.me/447933765367",
   "bookingLabel": "Ask to join",
   "contact": "encounter@carmelite.org.uk",
+  "vocations": false,
   "agenda": [],
   "travel": "",
-  "faqs": []
+  "faqs": [],
+  "past": false
 }

@@ -1,0 +1,402 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: carmelite-encounter/encounter-website
+  branch: main
+
+# Uploads are stored in the site's public folder and served from /uploads.
+media_folder: /public/uploads
+public_folder: /uploads
+
+collections:
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: src/content/events
+    format: json
+    create: true
+    identifier_field: title
+    fields:
+      - name: order
+        label: Order
+        widget: number
+        min: 1
+        hint: Lower numbers appear first. A new event is numbered automatically.
+        auto_increment: true
+      - name: title
+        label: Title
+        widget: string
+        hint: The name of the event, as it appears on the calendar.
+      - name: subtitle
+        label: Subtitle
+        widget: string
+        required: false
+        hint: A short line under the title. Leave blank if you don't need one.
+      # Keep these options in sync with EVENT_TYPES in content/site-data.js.
+      - name: type
+        label: Type
+        widget: select
+        options:
+          - Retreat
+          - Festival
+          - Pilgrimage
+          - Living Flame Group
+          - 'Talk/Course'
+          - Social
+      - name: start
+        label: Start date
+        widget: datetime
+        type: date
+        required: false
+        input_timezone: utc
+        hint: Leave blank if the date is not fixed yet.
+      - name: end
+        label: End date
+        widget: datetime
+        type: date
+        required: false
+        input_timezone: utc
+        hint: For a one-day event, use the same date as the start. Leave blank if the date is not fixed yet.
+      - name: dateLabel
+        label: Date as shown on the site
+        widget: string
+        required: false
+        hint: e.g. Saturday 5 December 2026
+      - name: time
+        label: Time
+        widget: string
+        required: false
+        hint: e.g. 10.00am – 4.00pm. Leave blank if there is no set time.
+      - name: venue
+        label: Venue
+        widget: string
+        required: false
+        hint: The place name, such as a church or priory.
+      - name: address
+        label: Address
+        widget: string
+        required: false
+      - name: online
+        label: This event is online
+        widget: boolean
+        default: false
+        hint: Turn this on if people join from home rather than travelling somewhere.
+      - name: description
+        label: Description
+        widget: text
+        required: false
+      - name: image
+        label: Image
+        widget: image
+        required: false
+        hint: A poster or photo. Leave blank if this event has no picture.
+      - name: cost
+        label: Cost
+        widget: string
+        required: false
+        hint: e.g. Free. Leave blank if the cost is not known yet.
+      - name: bookingUrl
+        label: Booking link
+        widget: string
+        required: false
+        hint: A web address. Use # to send people to the contact page. Leave blank if there is nothing to book.
+      - name: bookingLabel
+        label: Booking button
+        widget: string
+        required: false
+        hint: The words on the button, such as Reserve your place.
+      - name: contact
+        label: Contact email
+        widget: string
+        required: false
+        hint: Shown when someone opens the event. Leave blank to hide it.
+      - name: vocations
+        label: Show on the vocations page
+        widget: boolean
+        required: false
+        default: false
+        hint: Turn this on for Come and See and other events for people discerning a vocation.
+      - name: agenda
+        label: The day
+        widget: list
+        required: false
+        hint: The timetable, in order. Leave empty if there isn't one.
+        fields:
+          - name: time
+            label: Time
+            widget: string
+            hint: e.g. 10.00
+          - name: item
+            label: What happens
+            widget: string
+      - name: travel
+        label: How to get there
+        widget: text
+        required: false
+        hint: Stations, buses, parking, or how to ask for a lift. Leave blank if not needed.
+      - name: faqs
+        label: Questions
+        widget: list
+        required: false
+        hint: Leave empty if there are no questions to answer.
+        fields:
+          - name: q
+            label: Question
+            widget: string
+          - name: a
+            label: Answer
+            widget: text
+      - name: past
+        label: This event has already happened
+        widget: boolean
+        required: false
+        default: false
+        hint: Only for events without dates.
+
+  - name: policies
+    label: Policies
+    label_singular: Policy
+    folder: src/content/policies
+    format: json
+    create: true
+    identifier_field: title
+    fields:
+      - name: order
+        label: Order
+        widget: number
+        min: 1
+        hint: Lower numbers appear first. A new policy is numbered automatically.
+        auto_increment: true
+      # Keep these options in sync with POLICY_CATEGORIES in content/site-data.js.
+      - name: cat
+        label: Category
+        widget: select
+        options:
+          - Safeguarding
+          - Codes of Conduct
+      - name: title
+        label: Title
+        widget: string
+      - name: summary
+        label: Summary
+        widget: text
+        hint: One or two sentences under the title.
+      - name: updated
+        label: Date updated
+        widget: string
+        required: false
+        hint: e.g. 19 October 2026
+      - name: version
+        label: Version
+        widget: string
+        required: false
+        hint: Leave blank if the policy has no version number.
+      - name: href
+        label: PDF
+        widget: file
+        accept: application/pdf,.pdf
+        hint: The file people download from the policies page.
+
+  - name: members
+    label: Members
+    label_singular: Member
+    folder: src/content/members
+    format: json
+    create: true
+    identifier_field: name
+    fields:
+      - name: order
+        label: Order
+        widget: number
+        min: 1
+        hint: Lower numbers appear first. A new member is numbered automatically.
+        auto_increment: true
+      - name: name
+        label: Name
+        widget: string
+        hint: As it should appear on the site, including OCD or OCDS if they use it.
+      # Keep these options in sync with ROLES in content/site-data.js.
+      - name: role
+        label: Role
+        widget: select
+        options:
+          - Friar
+          - In formation
+          - Secular Carmelite
+          - Encounter team
+      - name: title
+        label: Title
+        widget: string
+        required: false
+        hint: e.g. Prior, or Vocations Director.
+      # Keep these options in sync with HOUSES in content/site-data.js.
+      - name: house
+        label: House
+        widget: select
+        options:
+          - Boars Hill, Oxford
+          - Kensington, London
+          - Gerrards Cross
+          - Ireland
+      - name: bio
+        label: Short introduction
+        widget: text
+        hint: A line or two about this person.
+      - name: photo
+        label: Photo
+        widget: image
+        required: false
+        hint: Optional. Leave blank to show the shield instead.
+      - name: reflection
+        label: In their own words
+        widget: text
+        required: false
+        hint: A short quote. Leave blank to hide this on their page.
+      - name: involved
+        label: Involved in
+        widget: list
+        required: false
+        hint: Short labels, such as retreats or Living Flame. Leave empty to hide this on their page.
+      - name: email
+        label: Email
+        widget: string
+        required: false
+        hint: Leave blank to use the shared Encounter address.
+
+  - name: groups
+    label: Groups
+    label_singular: Group
+    folder: src/content/groups
+    format: json
+    create: true
+    identifier_field: name
+    fields:
+      - name: order
+        label: Order
+        widget: number
+        min: 1
+        hint: Lower numbers appear first. A new group is numbered automatically.
+        auto_increment: true
+      - name: name
+        label: Name
+        widget: string
+        hint: e.g. London
+      - name: when
+        label: When
+        widget: string
+        hint: e.g. Fridays at 7.45pm
+      - name: venue
+        label: Where
+        widget: string
+      - name: join
+        label: How to join
+        widget: string
+        hint: What someone should do if they want to come.
+
+  - name: resources
+    label: Resources
+    label_singular: Resource
+    folder: src/content/resources
+    format: json
+    create: true
+    identifier_field: title
+    fields:
+      - name: order
+        label: Order
+        widget: number
+        min: 1
+        hint: Lower numbers appear first. A new resource is numbered automatically.
+        auto_increment: true
+      # Keep these options in sync with RESOURCE_TYPES in content/site-data.js.
+      - name: type
+        label: Type
+        widget: select
+        options:
+          - Video series
+          - Books
+          - Articles
+          - Downloads
+          - Podcast
+          - Magazine
+      - name: title
+        label: Title
+        widget: string
+      - name: meta
+        label: Short label
+        widget: string
+        hint: The small line under the title, such as Friars & young adults.
+      - name: body
+        label: Description
+        widget: text
+      - name: href
+        label: Link
+        widget: string
+        hint: A web address, or a file on this site such as /god-alone-suffices.pdf.
+      - name: action
+        label: Link label
+        widget: string
+        hint: The word on the link, such as Listen, Read, Watch or Download.
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: contact
+        label: Contact details
+        file: src/content/settings/contact.json
+        format: json
+        fields:
+          - name: email
+            label: Email
+            widget: string
+            hint: The main Encounter address.
+          - name: whatsapp
+            label: WhatsApp number
+            widget: string
+            hint: As it should be read aloud, e.g. +44 7933 765367
+          - name: whatsappUrl
+            label: WhatsApp link
+            widget: string
+            hint: The link that opens WhatsApp, e.g. https://wa.me/447933765367
+          - name: vocationsEmails
+            label: Vocations emails
+            widget: list
+            hint: The first address is shown for the UK, the second for Ireland.
+          - name: vocationsPhone
+            label: Vocations phone and WhatsApp
+            widget: string
+            hint: e.g. +44 7884 575767
+          - name: socials
+            label: Social media
+            widget: list
+            fields:
+              - name: label
+                label: Network
+                widget: string
+                hint: e.g. Instagram
+              - name: handle
+                label: Handle
+                widget: string
+                hint: e.g. @carmelite_encounters
+              - name: href
+                label: Link
+                widget: string
+      - name: safeguarding
+        label: Safeguarding statement
+        file: src/content/settings/safeguarding.json
+        format: json
+        fields:
+          - name: name
+            label: Name
+            widget: string
+            hint: The person who signs the statement.
+          - name: role
+            label: Role
+            widget: string
+          - name: province
+            label: Province
+            widget: string
+          - name: date
+            label: Date
+            widget: string
+            hint: e.g. 25 October 2026
