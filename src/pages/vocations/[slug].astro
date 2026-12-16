@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import QuoteBlock from '../../components/QuoteBlock.astro';
+import Accordion from '../../components/Accordion.astro';
+import EventCard from '../../components/EventCard.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import { CONTACT, EVENTS, RESOURCES, STAGES, STORIES, VOCATION_FAQS, VOCATION_PAGES, isPast } from '../../lib/site.js';
+
+const [ukEmail, ieEmail] = CONTACT.vocationsEmails;
+
+export function getStaticPaths() {
+  return VOCATION_PAGES.map((page) => ({ params: { slug: page.key } }));
+}
+
+const current = VOCATION_PAGES.find((page) => page.key === Astro.params.slug);
+const stages = STAGES.map((stage, index) => ({ ...stage, n: String(index + 1).padStart(2, '0') }));
+const stories = STORIES.map((story) => ({ ...story, cite: `${story.name} · ${story.role}` }));
+const comeEvents = EVENTS.filter((event) => event.vocations && !isPast(event));
+const resources = RESOURCES.filter((resource) => ['Books', 'Articles'].includes(resource.type)).slice(0, 6);
+---
+<Base title={current.title} description={`${current.title} — vocation discernment with the Discalced Carmelites.`}>
+  <section class="wrap wrap-narrow" style="padding:var(--space-7) var(--page-gutter) 0">
+    <a class="back-link quiet" href="/vocations">← Vocations</a>
+    <nav class="chips" aria-label="Vocations pages" style="margin-top:var(--space-5)">
+      {VOCATION_PAGES.map((page) => (
+        page.key === current.key
+          ? <span class="chip is-on">{page.title}</span>
+          : <a class="chip" href={`/vocations/${page.key}`}>{page.title}</a>
+      ))}
+    </nav>
+    <p class="eyebrow" style="margin:var(--space-8) 0 var(--space-4)">Vocations</p>
+    <h1 class="display display-1" style="max-width:18ch">{current.title}</h1>
+  </section>
+
+  {current.key === 'what' && (
+    <section class="wrap wrap-narrow split start" style="padding:var(--space-7) var(--page-gutter) var(--space-9)">
+      <div>
+        <p style="margin:0;font-size:var(--body-lg);line-height:var(--body-lg-lh);color:var(--text-heading)">A vocation is a call, from the Latin vocatio, a summons. It is God’s to give. You receive it, and then you are asked what you will do with it.</p>
+        <p style="margin:var(--space-4) 0 0">Marriage is a vocation, and so is a single life chosen on purpose. This page, and the Discalced Carmelites, are here for those discerning consecrated life, whether they are already in that process or ready to start. A conversation with Fr Jerome Ituah commits you to nothing.</p>
+        <p style="margin:var(--space-4) 0 0">Discernment is the slow work of listening for the life that is yours, and of taking the next honest step. You do not need to be sure before you write.</p>
+      </div>
+      <QuoteBlock tone="light" quote="“God alone suffices.”" cite="St Teresa of Ávila" />
+    </section>
+  )}
+
+  {current.key === 'stages' && (
+    <section class="wrap wrap-narrow" style="padding:var(--space-7) var(--page-gutter) var(--space-9)">
+      <p style="margin:0 0 var(--space-7);max-width:var(--measure-wide);font-size:var(--body-lg);line-height:var(--body-lg-lh)">For a Discalced Carmelite friar, formation unfolds over several years. Every stage is a chance to keep discerning — on both sides.</p>
+      <ol class="formation">
+        {stages.map((stage) => (
+          <li>
+            <span class="dot"></span>
+            <p class="kicker" style="letter-spacing:.2em">{stage.n}</p>
+            <p style="margin:var(--space-2) 0 0;font-family:var(--font-display);font-style:italic;font-size:28px;line-height:1.12;color:var(--text-heading)">{stage.step}</p>
+            {stage.time && <p style="margin:var(--space-2) 0 0;font-size:14px" class="muted">{stage.time}</p>}
+            <p style="margin:var(--space-3) 0 0;font-size:var(--body-sm);line-height:var(--body-sm-lh)">{stage.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {current.key === 'stories' && (
+    <section class="wrap wrap-narrow" style="padding:var(--space-7) var(--page-gutter) var(--space-9);display:grid;gap:var(--space-9)">
+      {stories.map((story) => (
+        <article class="split" style="align-items:center">
+          <div class="member-photo"><span class="kicker">Portrait</span></div>
+          <div class="stack">
+            <QuoteBlock tone="light" quote={story.quote} cite={story.cite} />
+            <p style="margin:0">{story.body}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+  )}
+
+  {current.key === 'questions' && (
+    <section class="wrap" style="max-width:880px;padding:var(--space-7) var(--page-gutter) var(--space-9)">
+      <Accordion items={VOCATION_FAQS} />
+    </section>
+  )}
+
+  {current.key === 'come-and-see' && (
+    <section class="wrap" style="padding:var(--space-7) var(--page-gutter) var(--space-9)">
+      <p style="margin:0 0 var(--space-7);max-width:var(--measure-wide);font-size:var(--body-lg);line-height:var(--body-lg-lh)">The best way to understand a community is to spend time in it. These events are open to anyone discerning.</p>
+      <div class="event-grid">
+        {comeEvents.map((event) => <EventCard event={event} />)}
+      </div>
+    </section>
+  )}
+
+  {current.key === 'resources' && (
+    <section class="wrap" style="padding:var(--space-7) var(--page-gutter) var(--space-9)">
+      <div class="booklet">
+        <div class="booklet-cover"><span class="kicker" style="color:var(--text-on-dark-muted)">Booklet cover</span></div>
+        <div class="booklet-copy">
+          <p class="on-dark-kicker eyebrow-sm">Our discernment booklet</p>
+          <p class="booklet-title">God Alone Suffices</p>
+          <p style="margin:0;font-size:var(--body-lg);line-height:var(--body-lg-lh);color:var(--text-on-dark-muted)">A Guide to Vocation Discernment for Catholic Men and Women.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-3)">
+            <Button variant="on-dark" label="Download PDF" href="/god-alone-suffices.pdf" download />
+          </div>
+        </div>
+      </div>
+      <div class="resource-grid">
+        {resources.map((resource) => <ResourceCard resource={resource} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="cta-band">
+    <div class="cta-inner">
+      <SectionHeader align="center" eyebrow="No pressure, no commitment" title="Write to Fr Jerome Ituah." intro="An inquiry is not a commitment. It is a talk, and every inquiry is welcome." />
+      <a class="big" href={`mailto:${ukEmail}`} style="font-family:var(--font-display);font-size:clamp(18px, 2vw, 22px);line-height:1.25;text-decoration:none">{ukEmail}</a>
+      <a class="big" href={`mailto:${ieEmail}`} style="font-family:var(--font-display);font-size:clamp(18px, 2vw, 22px);line-height:1.25;text-decoration:none">{ieEmail} <span style="font-size:15px" class="muted">Ireland</span></a>
+    </div>
+  </section>
+</Base>

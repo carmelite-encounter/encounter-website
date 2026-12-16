@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import QuoteBlock from '../components/QuoteBlock.astro';
+import { PILLARS } from '../lib/site.js';
+---
+<Base title="About" description="Carmelite Encounter is the Discalced Carmelite mission for young adults and vocations in the UK and Ireland.">
+  <section class="wrap wrap-narrow page-hero">
+    <p class="eyebrow" style="margin-bottom:var(--space-4)">About</p>
+    <h1 class="display display-1" style="max-width:14ch">Who we are.</h1>
+    <p class="lede">Carmelite Encounter is the Discalced Carmelite mission for young adults and vocations in the UK and Ireland. We are friars and young adults learning to pray, and to keep praying.</p>
+  </section>
+
+  <section class="wrap wrap-narrow split start" style="padding-bottom:var(--space-9)">
+    <div>
+      <p style="margin:0">Carmel takes its name from the mountain where Elijah stood before the living God. The life that grew there is simple: friendship with God, lived in prayer, community and service.</p>
+      <p style="margin:var(--space-4) 0 0">St Teresa of Ávila called prayer an intimate sharing between friends. That is the charism Encounter exists to share — not as an idea, but as something you can learn, with other people, over time.</p>
+      <p style="margin:var(--space-4) 0 0">It happens in Living Flame Groups, on retreat, and in the slow conversations around a vocation. You do not need to arrive certain of anything.</p>
+    </div>
+    <QuoteBlock tone="light" quote="Let nothing disturb you. God alone suffices." cite="St Teresa of Ávila" />
+  </section>
+
+  <section class="sunken">
+    <div class="wrap wrap-narrow pad">
+      <SectionHeader align="center" eyebrow="The charism" title="Four notes of the life." intro="Prayer as friendship with God — lived out through prayer, community, study and service." />
+      <div class="pillar-grid">
+        {PILLARS.map((pillar) => (
+          <div class="pillar">
+            <p class="pillar-title">{pillar.t}</p>
+            <p>{pillar.b}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap wrap-narrow pad" style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-5)">
+    <SectionHeader eyebrow="The Order" title="The Discalced Carmelites." intro="The story of the Order, its houses, and its saints — the tradition Encounter belongs to." />
+    <div style="display:flex;flex-wrap:wrap;gap:var(--space-4)">
+      <Button label="Discover the Carmelites" href="/carmelites" />
+      <Button variant="secondary" label="Get in touch" href="/contact" />
+    </div>
+  </section>
+</Base>

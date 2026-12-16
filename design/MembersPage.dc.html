@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<div data-screen-label="Members">
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-9) var(--page-gutter) var(--space-7)">
+<p style="margin:0 0 var(--space-4);font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;color:var(--label)">Members · Anglo-Irish Province</p>
+<h1 style="margin:0;max-width:16ch;font-family:var(--font-display);font-style:italic;font-weight:300;font-size:var(--display-1);line-height:var(--display-1-lh);color:var(--text-heading)">The people of Carmel.</h1>
+<p style="margin:var(--space-5) 0 0;max-width:var(--measure-wide);font-size:var(--body-lg);line-height:var(--body-lg-lh)">Friars, brothers in formation, Secular Carmelites and the Encounter team — the faces behind every retreat, group and conversation.</p>
+</section>
+<section style="max-width:1280px;margin:0 auto;padding:0 var(--page-gutter) var(--space-9)">
+<div style="display:grid;gap:var(--space-3);padding:var(--space-5) 0;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule)">
+<dc-import name="FilterChips" label="Role" options="{{ roles }}" value="{{ role }}" on-change="{{ setRole }}" hint-size="100%,40px"></dc-import>
+<dc-import name="FilterChips" label="House" options="{{ houses }}" value="{{ house }}" on-change="{{ setHouse }}" hint-size="100%,40px"></dc-import>
+</div>
+<p style="margin:var(--space-5) 0;font-size:15px;color:var(--text-muted)">{{ countLabel }}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--space-5)">
+<sc-for list="{{ members }}" as="m" hint-placeholder-count="8"><dc-import name="MemberCard" member="{{ m }}" hint-size="100%,560px"></dc-import></sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;data&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;SiteData&quot;}}">
+class Component extends DCLogic {
+  state = { role: 'All', house: 'All' };
+  renderVals() {
+    const d = this.props.data || { MEMBERS: [], ROLES: [], HOUSES: [] };
+    const { role, house } = this.state;
+    const members = d.MEMBERS.filter(m => (role === 'All' || m.role === role) && (house === 'All' || m.house === house));
+    return {
+      roles: d.ROLES, houses: d.HOUSES, role, house, members,
+      setRole: (v) => this.setState({ role: v }), setHouse: (v) => this.setState({ house: v }),
+      countLabel: members.length + (members.length === 1 ? ' person' : ' people'),
+    };
+  }
+}
+</script>
+</body>
+</html>

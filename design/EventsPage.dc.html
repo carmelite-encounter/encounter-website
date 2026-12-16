@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<div data-screen-label="Events">
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-9) var(--page-gutter) var(--space-7)">
+<p style="margin:0 0 var(--space-4);font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;color:var(--label)">Events</p>
+<h1 style="margin:0;max-width:16ch;font-family:var(--font-display);font-style:italic;font-weight:300;font-size:var(--display-1);line-height:var(--display-1-lh);letter-spacing:var(--display-tracking);color:var(--text-heading);text-wrap:pretty">Retreats, pilgrimages and time together.</h1>
+<p style="margin:var(--space-5) 0 0;max-width:var(--measure-wide);font-size:var(--body-lg);line-height:var(--body-lg-lh)">Every new event is announced first in the Encounter WhatsApp Community.</p>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:0 var(--page-gutter) var(--space-9)">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-5) 0;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule)">
+<dc-import name="FilterChips" options="{{ types }}" value="{{ type }}" on-change="{{ setType }}" hint-size="760px,40px"></dc-import>
+<dc-import name="FilterChips" options="{{ views }}" value="{{ view }}" on-change="{{ setView }}" no-all="{{ true }}" label="View" hint-size="220px,40px"></dc-import>
+</div>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ hasUpcoming }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:var(--space-6);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--space-5)">
+<sc-for list="{{ upcoming }}" as="e" hint-placeholder-count="3"><dc-import name="EventCard" event="{{ e }}" hint-size="100%,620px"></dc-import></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ noUpcoming }}"><p style="margin:var(--space-7) 0 0;font-size:var(--body-lg);color:var(--text-muted)">Nothing of this kind is scheduled yet — join the WhatsApp Community to hear first.</p></sc-if>
+</sc-if>
+
+<sc-if value="{{ isCalendar }}">
+<div style="margin-top:var(--space-6)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);margin-bottom:var(--space-4)">
+<button type="button" onClick="{{ prev }}" style="min-height:44px;min-width:44px;padding:0 14px;background:transparent;border:1px solid var(--rule);border-radius:var(--radius-1);font-size:20px;color:var(--text-heading);cursor:pointer" aria-label="Previous month">←</button>
+<p style="margin:0;font-family:var(--font-display);font-style:italic;font-size:var(--display-3);line-height:1.1;color:var(--text-heading)">{{ monthLabel }}</p>
+<button type="button" onClick="{{ next }}" style="min-height:44px;min-width:44px;padding:0 14px;background:transparent;border:1px solid var(--rule);border-radius:var(--radius-1);font-size:20px;color:var(--text-heading);cursor:pointer" aria-label="Next month">→</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)">
+<sc-for list="{{ dow }}" as="d"><div style="background:var(--surface-sunken);padding:10px 8px;text-align:center;font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:.14em;text-transform:uppercase;color:var(--label)">{{ d }}</div></sc-for>
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="35">
+<div style="min-height:clamp(64px,9vw,112px);padding:8px;background:{{ c.bg }};display:flex;flex-direction:column;gap:4px">
+<span style="font-size:15px;color:{{ c.color }}">{{ c.day }}</span>
+<sc-for list="{{ c.events }}" as="ev"><a href="{{ ev.href }}" style="display:block;padding:4px 6px;background:var(--action-bg);color:var(--action-fg);font-size:13px;line-height:1.3;border-radius:var(--radius-1);text-decoration:none;overflow:hidden;text-overflow:ellipsis" style-hover="background:var(--action-bg-hover);color:var(--action-fg)">{{ ev.title }}</a></sc-for>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ hasUndated }}">
+<p style="margin:var(--space-5) 0 var(--space-2);font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label)">Dates to be announced</p>
+<sc-for list="{{ undated }}" as="e"><dc-import name="EventCard" layout="row" event="{{ e }}" hint-size="100%,120px"></dc-import></sc-for>
+</sc-if>
+</div>
+</sc-if>
+</section>
+
+<section style="background:var(--surface-sunken)">
+<div style="max-width:1280px;margin:0 auto;padding:var(--space-9) var(--page-gutter)">
+<dc-import name="SectionHeader" eyebrow="Regular groups" title="Living Flame Groups" intro="Weekly and monthly groups where we pray, learn from the Carmelite saints and get to know one another." hint-size="100%,260px"></dc-import>
+<div style="margin-top:var(--space-7);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--space-5)">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6);background:var(--surface-raised);border-top:3px solid var(--rule-strong)">
+<span style="font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label)">Living Flame Group</span>
+<span style="font-family:var(--font-display);font-style:italic;font-size:32px;line-height:1.1;color:var(--text-heading)">{{ g.name }}</span>
+<dl style="margin:0;display:grid;gap:var(--space-2);font-size:var(--body-sm);line-height:var(--body-sm-lh)">
+<div><dt style="display:inline;color:var(--text-muted)">When · </dt><dd style="display:inline;margin:0">{{ g.when }}</dd></div>
+<div><dt style="display:inline;color:var(--text-muted)">Where · </dt><dd style="display:inline;margin:0">{{ g.venue }}</dd></div>
+<div><dt style="display:inline;color:var(--text-muted)">How to join · </dt><dd style="display:inline;margin:0">{{ g.join }}</dd></div>
+</dl>
+<div style="margin-top:auto;padding-top:var(--space-3)"><dc-import name="Button" variant="text" label="Ask to join" href="https://wa.me/447933765367" hint-size="160px,44px"></dc-import></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-9) var(--page-gutter)">
+<dc-import name="SectionHeader" eyebrow="Archive" title="Past events" hint-size="100%,130px"></dc-import>
+<div style="margin-top:var(--space-6);border-top:1px solid var(--rule-strong)">
+<sc-for list="{{ past }}" as="e" hint-placeholder-count="3"><dc-import name="EventCard" layout="row" past="{{ true }}" event="{{ e }}" hint-size="100%,120px"></dc-import></sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;data&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;SiteData&quot;}}">
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+class Component extends DCLogic {
+  state = { type: 'All', view: 'List', ym: null };
+  componentDidMount() { const n = new Date(); this.setState({ ym: [n.getFullYear(), n.getMonth()] }); }
+  shift(d) { this.setState(s => { let [y, m] = s.ym; m += d; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } return { ym: [y, m] }; }); }
+  renderVals() {
+    const d = this.props.data || { EVENTS: [], PAST_IDS: [], GROUPS: [], EVENT_TYPES: [] };
+    const { type, view } = this.state;
+    const ym = this.state.ym || [2026, 9];
+    const match = e => type === 'All' || e.type === type;
+    const upcoming = d.EVENTS.filter(e => !d.PAST_IDS.includes(e.id) && match(e));
+    const past = d.EVENTS.filter(e => d.PAST_IDS.includes(e.id) && match(e));
+    const [y, m] = ym;
+    const first = new Date(y, m, 1), lead = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+    const total = Math.ceil((lead + days) / 7) * 7;
+    const iso = (dt) => dt.toISOString().slice(0, 10);
+    const cells = Array.from({ length: total }, (_, i) => {
+      const dt = new Date(Date.UTC(y, m, i - lead + 1)); const inMonth = i >= lead && i < lead + days; const key = iso(dt);
+      const evs = d.EVENTS.filter(e => e.start && match(e) && key >= e.start && key <= (e.end || e.start)).map(e => ({ title: e.title, href: '#/events/' + e.id }));
+      return { day: dt.getUTCDate(), events: evs, bg: inMonth ? 'var(--surface-raised)' : 'var(--cream-2)', color: inMonth ? 'var(--text-heading)' : 'var(--cream-4)' };
+    });
+    const undated = upcoming.filter(e => !e.start);
+    return {
+      types: d.EVENT_TYPES, type, setType: (t) => this.setState({ type: t }),
+      views: ['List', 'Calendar'], view, setView: (v) => this.setState({ view: v }),
+      isList: view === 'List', isCalendar: view === 'Calendar',
+      upcoming, hasUpcoming: upcoming.length > 0, noUpcoming: upcoming.length === 0, past, groups: d.GROUPS,
+      monthLabel: MONTHS[m] + ' ' + y, dow: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], cells,
+      prev: () => this.shift(-1), next: () => this.shift(1), undated, hasUndated: undated.length > 0,
+    };
+  }
+}
+</script>
+</body>
+</html>

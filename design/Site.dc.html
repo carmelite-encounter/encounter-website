@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/tokens/colors.css">
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/tokens/typography.css">
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+<style>body{margin:0;background:#F6EADB}*{box-sizing:border-box}a{color:#5C1512}a:hover{color:#7A2A28}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;background:var(--surface-page);color:var(--text-body);font-family:var(--font-text);font-size:var(--body);line-height:var(--body-lh);-webkit-font-smoothing:antialiased">
+<div style="position:sticky;top:0;z-index:30"><dc-import name="SiteHeader" active="{{ section }}" hint-size="100%,77px"></dc-import></div>
+<main style="flex:1">
+<sc-if value="{{ ready }}">
+<sc-if value="{{ isHome }}"><dc-import name="HomePage" data="{{ data }}" hint-size="100%,2400px"></dc-import></sc-if>
+<sc-if value="{{ isEvents }}"><dc-import name="EventsPage" data="{{ data }}" hint-size="100%,2400px"></dc-import></sc-if>
+<sc-if value="{{ isEvent }}"><dc-import name="EventDetailPage" data="{{ data }}" event-id="{{ param }}" hint-size="100%,2400px"></dc-import></sc-if>
+<sc-if value="{{ isContact }}"><dc-import name="ContactPage" data="{{ data }}" hint-size="100%,2000px"></dc-import></sc-if>
+<sc-if value="{{ isCarmelites }}"><dc-import name="CarmelitesPage" data="{{ data }}" hint-size="100%,4000px"></dc-import></sc-if>
+<sc-if value="{{ isPolicies }}"><dc-import name="PoliciesPage" data="{{ data }}" hint-size="100%,2000px"></dc-import></sc-if>
+<sc-if value="{{ isMembers }}"><dc-import name="MembersPage" data="{{ data }}" hint-size="100%,2000px"></dc-import></sc-if>
+<sc-if value="{{ isMember }}"><dc-import name="MemberProfilePage" data="{{ data }}" member-id="{{ param }}" hint-size="100%,1600px"></dc-import></sc-if>
+<sc-if value="{{ isVocations }}"><dc-import name="VocationsPage" data="{{ data }}" sub="{{ param }}" hint-size="100%,3000px"></dc-import></sc-if>
+<sc-if value="{{ isSupport }}"><dc-import name="SupportPage" hint-size="100%,900px"></dc-import></sc-if>
+</sc-if>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;route&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { data: null, route: ['home', ''] };
+  componentDidMount() {
+    import(new URL('site-data.js', document.baseURI).href).then(m => this.setState({ data: m.default }));
+    this.onHash = () => { this.setState({ route: this.parse() }); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', this.onHash);
+    const start = this.props.route; // lets the Screens board open a specific page
+    if (start && !location.hash) location.hash = start;
+    this.setState({ route: this.parse() });
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); }
+  parse() { const [a, b] = location.hash.replace(/^#\/?/, '').split('/'); return [a || 'home', b || '']; }
+  renderVals() {
+    const [page, param] = this.state.route;
+    const known = ['home', 'events', 'contact', 'carmelites', 'policies', 'members', 'vocations', 'support'];
+    const p = known.includes(page) ? page : 'home';
+    return {
+      ready: !!this.state.data, data: this.state.data, param,
+      section: p === 'policies' || p === 'support' ? '' : p,
+      isHome: p === 'home', isEvents: p === 'events' && !param, isEvent: p === 'events' && !!param,
+      isContact: p === 'contact', isCarmelites: p === 'carmelites', isPolicies: p === 'policies',
+      isMembers: p === 'members' && !param, isMember: p === 'members' && !!param,
+      isVocations: p === 'vocations', isSupport: p === 'support',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<sc-if value="{{ lightLeft }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:var(--space-4);max-width:var(--measure-wide)">
+<sc-if value="{{ eyebrow }}"><p style="margin:0;font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;color:var(--label)">{{ eyebrow }}</p></sc-if>
+<h2 style="margin:0;font-family:var(--font-display);font-style:italic;font-weight:400;font-size:var(--display-2);line-height:var(--display-2-lh);letter-spacing:var(--display-tracking);color:var(--text-heading);text-wrap:pretty">{{ title }}</h2>
+<sc-if value="{{ intro }}"><p style="margin:var(--space-2) 0 0;font-family:var(--font-text);font-size:var(--body-lg);line-height:var(--body-lg-lh);color:var(--text-body);text-wrap:pretty">{{ intro }}</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ lightCenter }}">
+<div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-4);max-width:var(--measure-wide);margin:0 auto;text-align:center">
+<sc-if value="{{ eyebrow }}"><p style="margin:0;font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;color:var(--label)">{{ eyebrow }}</p></sc-if>
+<h2 style="margin:0;font-family:var(--font-display);font-style:italic;font-weight:400;font-size:var(--display-2);line-height:var(--display-2-lh);letter-spacing:var(--display-tracking);color:var(--text-heading);text-wrap:pretty">{{ title }}</h2>
+<sc-if value="{{ intro }}"><p style="margin:var(--space-2) 0 0;font-family:var(--font-text);font-size:var(--body-lg);line-height:var(--body-lg-lh);color:var(--text-body);text-wrap:pretty">{{ intro }}</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ dark }}">
+<div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-4);max-width:var(--measure-wide);margin:0 auto;text-align:center">
+<sc-if value="{{ eyebrow }}"><p style="margin:0;font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label-on-dark)">{{ eyebrow }}</p></sc-if>
+<h2 style="margin:0;font-family:var(--font-display);font-style:italic;font-weight:300;font-size:var(--display-2);line-height:var(--display-2-lh);letter-spacing:var(--display-tracking);color:var(--text-on-dark);text-wrap:pretty">{{ title }}</h2>
+<sc-if value="{{ intro }}"><p style="margin:var(--space-2) 0 0;font-family:var(--font-text);font-size:var(--body-lg);line-height:var(--body-lg-lh);color:var(--text-on-dark-muted);text-wrap:pretty">{{ intro }}</p></sc-if>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:800,&quot;height&quot;:260},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Come and join us&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Encounter events&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;intro&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;tone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;},&quot;align&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;left&quot;,&quot;center&quot;],&quot;default&quot;:&quot;left&quot;,&quot;tsType&quot;:&quot;'left'|'center'&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const tone = this.props.tone || 'light', align = this.props.align || 'left';
+    return {
+      lightLeft: tone === 'light' && align === 'left', lightCenter: tone === 'light' && align === 'center', dark: tone === 'dark',
+      eyebrow: this.props.eyebrow || '', title: this.props.title || 'Section title', intro: this.props.intro || '',
+    };
+  }
+}
+</script>
+</body>
+</html>

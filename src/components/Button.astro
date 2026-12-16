@@ -1,0 +1,16 @@
+---
+import { isExternal, siteHref } from '../lib/site.js';
+
+const { label = 'Button', href = '#', variant = 'primary', block = false, type, download = false } = Astro.props;
+const resolved = siteHref(href);
+const external = isExternal(resolved);
+const arrow = external ? '↗' : '→';
+const cls = ['btn', `btn-${variant}`, block ? 'btn-block' : ''].filter(Boolean).join(' ');
+---
+{type === 'submit' ? (
+  <button type="submit" class={cls}>{label}</button>
+) : (
+  <a class={cls} href={resolved} download={download || undefined} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+    {label}{variant === 'text' && <span aria-hidden="true">{arrow}</span>}
+  </a>
+)}

@@ -1,0 +1,18 @@
+---
+import { isExternal } from '../lib/site.js';
+
+const GLYPH = { 'Video series': '▶', Podcast: '◖', Books: '❦', Articles: '¶', Downloads: '↓', Magazine: '§' };
+const { resource, layout = 'card' } = Astro.props;
+const book = resource.type === 'Books' || resource.type === 'Downloads';
+const external = isExternal(resource.href);
+const arrow = resource.type === 'Downloads' ? '↓' : external ? '↗' : '→';
+const row = layout === 'row';
+const download = !external && resource.href.endsWith('.pdf') ? resource.href.split('/').pop() : undefined;
+---
+<a class:list={['resource', row ? 'resource-row' : book ? 'resource-dark' : 'resource-light']} href={resource.href} download={download} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  <span class="resource-kicker"><span>{resource.type}</span><span>{GLYPH[resource.type] || ''}</span></span>
+  <span class="resource-title">{resource.title}</span>
+  <span class="resource-meta" style="font-size:15px">{resource.meta}</span>
+  <span class="resource-body" style="font-size:var(--body-sm);line-height:var(--body-sm-lh)">{resource.body}</span>
+  <span class="resource-action">{resource.action} {arrow}</span>
+</a>

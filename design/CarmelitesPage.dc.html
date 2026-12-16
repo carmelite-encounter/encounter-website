@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<div data-screen-label="Carmelites">
+<section style="position:relative;display:grid;min-height:560px;background:var(--surface-dark)">
+<img src="assets/teresa-avila.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.5">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,14,.4),rgba(23,17,14,.95))"></div>
+<div style="position:relative;align-self:end;width:100%;max-width:1280px;margin:0 auto;padding:var(--space-9) var(--page-gutter) var(--space-8)">
+<p style="margin:0;font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;color:var(--label-on-dark)">The Discalced Carmelites</p>
+<span style="display:block;width:56px;height:1px;background:var(--gold-1);margin:var(--space-5) 0"></span>
+<h1 style="margin:0;max-width:16ch;font-family:var(--font-display);font-style:italic;font-weight:300;font-size:var(--display-1);line-height:var(--display-1-lh);color:var(--text-on-dark);text-wrap:pretty">A story that began on a mountain.</h1>
+</div>
+</section>
+<nav style="position:sticky;top:77px;z-index:10;background:var(--surface-raised);border-bottom:1px solid var(--rule);overflow-x:auto">
+<div style="max-width:1280px;margin:0 auto;padding:0 var(--page-gutter);display:flex;gap:var(--space-1)">
+<sc-for list="{{ subnav }}" as="s" hint-placeholder-count="6"><button type="button" onClick="{{ s.go }}" style="flex:none;min-height:52px;padding:0 14px;background:transparent;border:0;font-family:var(--font-display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-heading);cursor:pointer;white-space:nowrap" style-hover="color:var(--link)">{{ s.label }}</button></sc-for>
+</div>
+</nav>
+
+<section id="story" style="max-width:1180px;margin:0 auto;padding:var(--space-9) var(--page-gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-7) clamp(40px,6vw,88px)">
+<dc-import name="SectionHeader" eyebrow="Our story" title="From Mount Carmel to the British Isles." hint-size="100%,200px"></dc-import>
+<div>
+<p style="margin:0">Carmel takes its name from the mountain in the Holy Land where the prophet Elijah stood before the living God. In the Middle Ages, hermits gathered there to pray in silence — the first Carmelites.</p>
+<p style="margin:var(--space-4) 0 0">In sixteenth-century Spain, St Teresa of Ávila and St John of the Cross renewed the Order, calling it back to prayer, simplicity and friendship with God. Their reform became the Discalced — “shoeless” — Carmelites.</p>
+<p style="margin:var(--space-4) 0 0">Today the friars of the Anglo-Irish Province live and minister across Britain and Ireland, with missions in Nigeria and Australia.</p>
+</div>
+</section>
+
+<section id="charism" style="background:var(--surface-sunken)">
+<div style="max-width:1180px;margin:0 auto;padding:var(--space-9) var(--page-gutter)">
+<dc-import name="SectionHeader" align="center" eyebrow="Our charism" title="Contemplation." intro="Prayer as friendship with God — lived out through prayer, community, study and service." hint-size="100%,240px"></dc-import>
+<div style="margin-top:var(--space-7);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)">
+<sc-for list="{{ pillars }}" as="p" hint-placeholder-count="4"><div style="padding:var(--space-6);background:var(--surface-raised);text-align:center"><p style="margin:0;font-family:var(--font-display);font-style:italic;font-size:34px;line-height:1.1;color:var(--text-heading)">{{ p.t }}</p><p style="margin:var(--space-3) 0 0;font-size:var(--body-sm);line-height:var(--body-sm-lh)">{{ p.b }}</p></div></sc-for>
+</div>
+</div>
+</section>
+
+<section id="live" style="max-width:1180px;margin:0 auto;padding:var(--space-9) var(--page-gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-7) clamp(40px,6vw,88px)">
+<dc-import name="SectionHeader" eyebrow="How we live" title="A day in the life." intro="The rhythm of a Carmelite house: prayer that shapes the day, and a day that returns to prayer." hint-size="100%,260px"></dc-import>
+<ol style="list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-strong)">
+<sc-for list="{{ day }}" as="h" hint-placeholder-count="7"><li style="display:grid;grid-template-columns:120px 1fr;gap:var(--space-4);padding:var(--space-4) 0;border-bottom:1px solid var(--rule)"><span style="font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label);padding-top:5px">{{ h.when }}</span><span><span style="display:block;font-family:var(--font-display);font-size:24px;line-height:1.2;color:var(--text-heading)">{{ h.t }}</span><span style="display:block;font-size:var(--body-sm);line-height:var(--body-sm-lh)">{{ h.b }}</span></span></li></sc-for>
+</ol>
+</section>
+
+<section id="houses" style="background:var(--surface-sunken)">
+<div style="max-width:1280px;margin:0 auto;padding:var(--space-9) var(--page-gutter)">
+<dc-import name="SectionHeader" eyebrow="Our houses" title="Where to find us." hint-size="100%,130px"></dc-import>
+<div style="margin-top:var(--space-7);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-5)">
+<sc-for list="{{ houses }}" as="h" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;background:var(--surface-raised);border:1px solid var(--rule)">
+<div style="aspect-ratio:3/2;background:var(--cream-3);display:grid;place-items:center"><span style="font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--text-muted)">Photo</span></div>
+<div style="padding:var(--space-5)"><p style="margin:0;font-family:var(--font-display);font-style:italic;font-size:28px;line-height:1.15;color:var(--text-heading)">{{ h.name }}</p><p style="margin:var(--space-2) 0 0;font-size:var(--body-sm);line-height:var(--body-sm-lh)">{{ h.body }}</p></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="saints" style="max-width:1180px;margin:0 auto;padding:var(--space-9) var(--page-gutter)">
+<dc-import name="SectionHeader" eyebrow="Carmelite saints" title="Friends along the way." hint-size="100%,130px"></dc-import>
+<div style="margin-top:var(--space-6);border-top:1px solid var(--rule-strong)">
+<sc-for list="{{ saints }}" as="s" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--space-2) var(--space-6);padding:var(--space-5) 0;border-bottom:1px solid var(--rule);align-items:baseline"><span style="font-family:var(--font-display);font-size:30px;line-height:1.15;color:var(--text-heading)">{{ s.name }}</span><span style="font-family:var(--font-text);font-size:var(--body-sm);font-variant-numeric:lining-nums;letter-spacing:.08em;color:var(--label)">{{ s.dates }}</span><span style="font-size:var(--body-sm);line-height:var(--body-sm-lh)">{{ s.line }}</span></div></sc-for>
+</div>
+</section>
+
+<dc-import name="QuoteBlock" quote="“Let nothing disturb you. God alone suffices.”" cite="St Teresa of Ávila" hint-size="100%,440px"></dc-import>
+
+<section id="deeper" style="max-width:1280px;margin:0 auto;padding:var(--space-9) var(--page-gutter)">
+<dc-import name="SectionHeader" eyebrow="Go deeper" title="Resource library" intro="Talks, books, articles and downloads to help you pray and understand the faith." hint-size="100%,240px"></dc-import>
+<div style="margin:var(--space-6) 0;padding:var(--space-5) 0;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule)"><dc-import name="FilterChips" options="{{ types }}" value="{{ type }}" on-change="{{ setType }}" hint-size="100%,40px"></dc-import></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:var(--space-5)">
+<sc-for list="{{ resources }}" as="r" hint-placeholder-count="6"><dc-import name="ResourceCard" resource="{{ r }}" hint-size="100%,300px"></dc-import></sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;data&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;SiteData&quot;}}">
+class Component extends DCLogic {
+  state = { type: 'All' };
+  go(id) { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 130, behavior: 'smooth' }); }
+  renderVals() {
+    const d = this.props.data || { RESOURCES: [], RESOURCE_TYPES: [], SAINTS: [] };
+    const { type } = this.state;
+    const subnav = [['story', 'Our story'], ['charism', 'Our charism'], ['live', 'How we live'], ['houses', 'Our houses'], ['saints', 'Saints'], ['deeper', 'Go deeper']].map(([id, label]) => ({ label, go: () => this.go(id) }));
+    return {
+      subnav, saints: d.SAINTS, types: d.RESOURCE_TYPES, type, setType: (t) => this.setState({ type: t }),
+      resources: d.RESOURCES.filter(r => type === 'All' || r.type === type),
+      pillars: [
+        { t: 'Prayer', b: 'Silent prayer each morning and evening, and the Divine Office through the day.' },
+        { t: 'Community', b: 'Brothers who share life, meals and recreation together.' },
+        { t: 'Study', b: 'Scripture, theology and the writings of our saints.' },
+        { t: 'Service', b: 'Parishes, retreats, spiritual direction and outreach like Encounter.' },
+      ],
+      day: [
+        { when: 'Morning', t: 'Silent prayer & Lauds', b: 'The day begins in stillness before God.' },
+        { when: 'Morning', t: 'Mass', b: 'The Eucharist at the centre of the day.' },
+        { when: 'Day', t: 'Work & ministry', b: 'Parish, retreats, study and the work of the house.' },
+        { when: 'Midday', t: 'Midday prayer & lunch', b: 'Gathering as a community.' },
+        { when: 'Evening', t: 'Silent prayer & Vespers', b: 'Returning to prayer as the day draws in.' },
+        { when: 'Evening', t: 'Recreation', b: 'Time together — conversation and laughter matter too.' },
+        { when: 'Night', t: 'Compline', b: 'Night prayer, then the great silence.' },
+      ],
+      houses: [
+        { name: 'Boars Hill, Oxford', body: 'Carmelite Priory and Retreat Centre; home of the Centre for Applied Carmelite Spirituality.' },
+        { name: 'Kensington, London', body: 'Church of Our Lady of Mount Carmel and St Simon Stock, W8 4BB.' },
+        { name: 'Gerrards Cross', body: '[Short description of the community and its ministry.]' },
+        { name: 'Ireland', body: '[Houses of the Province in Ireland — to be added.] See ocd.ie.' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

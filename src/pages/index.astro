@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import QuoteBlock from '../components/QuoteBlock.astro';
+import { HELP_PATHS } from '../lib/site.js';
+---
+<Base>
+  <section class="hero">
+    <img class="hero-photo" src="/teresa-avila.jpg" alt="" />
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <p class="on-dark-kicker">Welcome</p>
+      <span class="gold-rule"></span>
+      <h1>Carmelite Encounter</h1>
+      <p class="hero-lede">The Discalced Carmelite mission for young adults and vocations in the UK and Ireland.</p>
+      <div class="btn-row">
+        <Button label="See events" href="/events" />
+        <Button variant="on-dark" label="Get in touch" href="/contact" />
+      </div>
+    </div>
+  </section>
+
+  <section class="who">
+    <p class="eyebrow">Who we are</p>
+    <div class="who-row">
+      <div class="who-copy">
+        <p>The Discalced Carmelites are friars, nuns and seculars with one charism: prayer as a real friendship with God. It is lived in silence and in community, shaped by the Eucharist, the Divine Office, and the saints of Carmel.</p>
+        <p>This is a portal for young adults to connect with our community, learn more about Carmelite spirituality and how it can bring them closer to God, and help them to discern their vocation.</p>
+        <Button variant="text" label="Further reading" href="/carmelites" />
+      </div>
+      <QuoteBlock tone="light" quote="Prayer is nothing other than an intimate sharing between friends." cite="St Teresa of Ávila" />
+    </div>
+  </section>
+
+  <section class="sunken">
+    <div class="wrap help">
+      <p class="eyebrow">How can we help?</p>
+      <div class="help-grid">
+        {HELP_PATHS.map((path) => (
+          <a class="help-card" href={path.href}>
+            <span class="help-title">{path.title}</span>
+            <span class="help-body">{path.body}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

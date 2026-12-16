@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}">
+<a href="{{ r.href }}" target="{{ target }}" style="display:flex;flex-direction:column;gap:var(--space-3);height:100%;min-height:260px;padding:var(--space-6);background:var(--surface-raised);border:1px solid var(--rule);border-top:3px solid var(--rule-strong);color:var(--text-body);text-decoration:none;font-family:var(--font-text)" style-hover="background:#FFFFFF;color:var(--text-body)">
+<span style="display:flex;justify-content:space-between;gap:var(--space-3);font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label)"><span>{{ r.type }}</span><span>{{ glyph }}</span></span>
+<span style="font-family:var(--font-display);font-style:italic;font-size:30px;line-height:1.1;color:var(--text-heading)">{{ r.title }}</span>
+<span style="font-size:15px;color:var(--text-muted)">{{ r.meta }}</span>
+<span style="font-size:var(--body-sm);line-height:var(--body-sm-lh)">{{ r.body }}</span>
+<span style="margin-top:auto;padding-top:var(--space-3);font-family:var(--font-display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--link)">{{ r.action }} {{ arrow }}</span>
+</a>
+</sc-if>
+<sc-if value="{{ isBook }}">
+<a href="{{ r.href }}" target="{{ target }}" style="display:flex;flex-direction:column;gap:var(--space-3);height:100%;min-height:260px;padding:var(--space-6);background:var(--surface-dark);border-top:3px solid var(--gold-2);color:var(--text-on-dark);text-decoration:none;font-family:var(--font-text)" style-hover="background:var(--dark-1);color:var(--text-on-dark)">
+<span style="display:flex;justify-content:space-between;gap:var(--space-3);font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label-on-dark)"><span>{{ r.type }}</span><span>{{ glyph }}</span></span>
+<span style="font-family:var(--font-display);font-style:italic;font-size:30px;line-height:1.1;color:var(--text-on-dark)">{{ r.title }}</span>
+<span style="font-size:15px;color:var(--text-on-dark-muted)">{{ r.meta }}</span>
+<span style="font-size:var(--body-sm);line-height:var(--body-sm-lh);color:var(--text-on-dark-muted)">{{ r.body }}</span>
+<span style="margin-top:auto;padding-top:var(--space-3);font-family:var(--font-display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-1)">{{ r.action }} {{ arrow }}</span>
+</a>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:340,&quot;height&quot;:320},&quot;resource&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;Resource&quot;}}">
+const SAMPLE = { type: 'Books', title: 'The Interior Castle', meta: 'St Teresa of Ávila', body: 'The soul as a castle of many rooms, with God at the centre.', href: '#', action: 'Read' };
+const GLYPH = { 'Video series': '▶', 'Podcast': '◖', 'Books': '❦', 'Articles': '¶', 'Downloads': '↓', 'Magazine': '§' };
+class Component extends DCLogic {
+  renderVals() {
+    const r = this.props.resource || SAMPLE;
+    const book = r.type === 'Books' || r.type === 'Downloads';
+    const ext = /^https?:/.test(r.href || '');
+    return { r, isBook: book, isLight: !book, glyph: GLYPH[r.type] || '', target: ext ? '_blank' : '_self', arrow: r.type === 'Downloads' ? '↓' : ext ? '↗' : '→' };
+  }
+}
+</script>
+</body>
+</html>

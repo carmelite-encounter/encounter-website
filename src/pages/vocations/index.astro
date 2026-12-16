@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import { CONTACT } from '../../lib/site.js';
+
+const [ukEmail, ieEmail] = CONTACT.vocationsEmails;
+const phoneDigits = CONTACT.vocationsPhone.replace(/\s/g, '');
+---
+<Base title="Vocations" description="What a vocation is, how consecrated lives differ, and how to talk with Fr Jerome Ituah.">
+  <section class="hero">
+    <img class="hero-photo" src="/teresa-avila.jpg" alt="" />
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <p class="on-dark-kicker">Vocations</p>
+      <span class="gold-rule"></span>
+      <h1>Is God calling you closer?</h1>
+    </div>
+  </section>
+
+  <section class="wrap pad">
+    <SectionHeader eyebrow="A vocation" title="A call, not a career." />
+    <div class="story-body">
+      <p>A vocation is a call. The word comes from the Latin vocatio, a summons. It is not a course you select the way you might choose a subject at university. Through Scripture it is God who calls, and the call is His to give. St John Henry Newman put the heart of it in one sentence: “God has created me to do Him some definite service; He has committed some work to me which He has not committed to another.” Your life was given to you for something. You do not write your own vocation. You receive it, and then you are asked what you will do with it.</p>
+      <p>Marriage is one such call: a sacrament, and a real path to God. So is a single life chosen on purpose, given to prayer, friendship and service. Both are vocations in their own right. This page turns from them to consecrated life, for anyone already discerning it and for anyone who wants to begin.</p>
+      <p>That discernment does not have to be carried alone. The Discalced Carmelites are here for people in the middle of it, and for people taking the first step. A conversation is how it starts. It is a talk. It commits you to nothing, and you do not need to be sure before you ask. Fr Jerome Ituah, OCD, is the vocations director. Every inquiry is welcome.</p>
+    </div>
+  </section>
+
+  <section class="sunken">
+    <div class="wrap pad">
+      <SectionHeader eyebrow="Consecrated life" title="What are you discerning?" />
+      <div class="story-body">
+        <p>People who start to discern are often unsure which life they are really pursuing. A desire for priesthood, for religious life, for the diaconate or for Carmel can feel like one question when the lives themselves are different. We have included this account for anyone thinking about discernment, and as something to consider before you write to us. You do not need to have it settled. Bring whatever it raises to the conversation.</p>
+        <p>The priest in a parish is, most often, a diocesan priest. He lives and works in the world of one diocese. At ordination he promises celibacy and obedience to his bishop, and he belongs to that diocese for life. His priesthood is spent among its parishes, schools, hospitals and prisons. His superior is his bishop. His people are whoever lives inside those boundaries.</p>
+        <p>Beside him is the permanent deacon, ordained, and ordained to the diaconate rather than to the priesthood. He serves at the altar, preaches, baptises and witnesses marriages, and he can carry the Church into ordinary work. He may be a married man, with a job and a family. Men on the way to priesthood are ordained deacon for a time. The permanent diaconate is a vocation of its own.</p>
+        <p>A religious belongs first to a community, an order or a congregation, rather than to a territory. He or she takes vows of poverty, chastity and obedience, and lives with brothers or sisters. Where a diocesan priest’s stability is a place, a religious’s stability is the community. The orders are not interchangeable. What distinguishes them is a charism: a gift of the Holy Spirit, given to a founder and handed on, a particular way of living the Gospel. The Carmelites are one such group.</p>
+        <p>Within that, the forms of life are different again. A monk joins one monastery and stays, and the world comes to him. A friar’s home is his order, not a single house: he may be sent to preach, to pray and to serve wherever the community needs him. A brother is fully vowed to poverty, chastity and obedience, and his calling is that consecrated life itself — the prayer, the community and the work — without ordination to the priesthood. It is a complete vocation, as old as religious life.</p>
+        <p>Among women the words mark a real difference. A nun takes solemn vows and lives a contemplative life within the enclosure. Her work is to seek the face of God for the whole Church, in silence. An active sister also takes vows and lives in community, and her charism sends her out: to teach, to nurse, to care for the poor, to serve a parish. Each is a whole vocation.</p>
+        <p>Carmel holds these on one mountain. The friars, priests and brothers, live a contemplative charism in community and carry it into parishes, chaplaincies and retreats. The nuns are the enclosed heart of the Order, holding the Church in prayer. Secular Carmelites, married and single, make promises rather than vows and live the same spirit in the middle of ordinary life. Which of these is yours is rarely settled by a list. It becomes clearer in contact: a chapel, a community, a conversation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pad">
+    <SectionHeader eyebrow="A conversation" title="Write to Fr Jerome Ituah." />
+    <div class="story-body">
+      <p>If the question is still with you, write to us. An inquiry is not an application and not a vow. It is a talk, and every inquiry is welcome, whether you have been discerning consecrated life for a long time or you are ready to start.</p>
+    </div>
+    <dl class="contact-dl">
+      <div>
+        <dt class="kicker">Email</dt>
+        <dd style="margin:6px 0 0"><a class="big" href={`mailto:${ukEmail}`}>{ukEmail}</a></dd>
+      </div>
+      <div>
+        <dt class="kicker">Ireland</dt>
+        <dd style="margin:6px 0 0"><a class="big" href={`mailto:${ieEmail}`}>{ieEmail}</a></dd>
+      </div>
+      <div>
+        <dt class="kicker">Phone and WhatsApp</dt>
+        <dd style="margin:6px 0 0"><a class="big" href={`tel:${phoneDigits}`}>{CONTACT.vocationsPhone}</a></dd>
+      </div>
+    </dl>
+  </section>
+</Base>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<sc-if value="{{ isPrimary }}" hint-placeholder-val="{{ true }}">
+<a href="{{ href }}" target="{{ target }}" onClick="{{ onClick }}" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 30px;background:var(--action-bg);color:var(--action-fg);font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;line-height:1.2;border-radius:var(--radius-1);text-decoration:none;cursor:pointer;text-align:center" style-hover="background:var(--action-bg-hover);color:var(--action-fg)">{{ label }}</a>
+</sc-if>
+<sc-if value="{{ isSecondary }}">
+<a href="{{ href }}" target="{{ target }}" onClick="{{ onClick }}" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 29px;background:transparent;border:1px solid var(--action-quiet-border);color:var(--text-heading);font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;line-height:1.2;border-radius:var(--radius-1);text-decoration:none;cursor:pointer;text-align:center" style-hover="background:var(--text-heading);border-color:var(--text-heading);color:var(--cream-1)">{{ label }}</a>
+</sc-if>
+<sc-if value="{{ isOnDark }}">
+<a href="{{ href }}" target="{{ target }}" onClick="{{ onClick }}" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 29px;background:transparent;border:1px solid var(--gold-1);color:var(--text-on-dark);font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;line-height:1.2;border-radius:var(--radius-1);text-decoration:none;cursor:pointer;text-align:center" style-hover="background:var(--gold-1);color:var(--dark-3)">{{ label }}</a>
+</sc-if>
+<sc-if value="{{ isText }}">
+<a href="{{ href }}" target="{{ target }}" onClick="{{ onClick }}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--link);font-family:var(--font-display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;cursor:pointer" style-hover="color:var(--link-hover)">{{ label }} <span>{{ arrow }}</span></a>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:320,&quot;height&quot;:80},&quot;label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;See events&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;href&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#/events&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;primary&quot;,&quot;secondary&quot;,&quot;on-dark&quot;,&quot;text&quot;],&quot;default&quot;:&quot;primary&quot;,&quot;tsType&quot;:&quot;'primary'|'secondary'|'on-dark'|'text'&quot;},&quot;onClick&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const v = this.props.variant || 'primary';
+    const href = this.props.href || '#';
+    const ext = /^https?:/.test(href);
+    return {
+      isPrimary: v === 'primary', isSecondary: v === 'secondary', isOnDark: v === 'on-dark', isText: v === 'text',
+      label: this.props.label || 'Button', href, target: ext ? '_blank' : '_self',
+      arrow: ext ? '↗' : '→', onClick: this.props.onClick,
+    };
+  }
+}
+</script>
+</body>
+</html>

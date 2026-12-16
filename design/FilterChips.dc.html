@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<div role="group" aria-label="{{ label }}" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)">
+<sc-if value="{{ label }}"><span style="margin-right:var(--space-2);font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label)">{{ label }}</span></sc-if>
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+<sc-if value="{{ c.on }}"><button type="button" aria-pressed="true" onClick="{{ c.pick }}" style="min-height:40px;padding:8px 16px;background:var(--text-heading);border:1px solid var(--text-heading);border-radius:999px;white-space:nowrap;font-family:var(--font-text);font-size:var(--body-sm);color:var(--cream-1);cursor:pointer">{{ c.label }}</button></sc-if>
+<sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ c.pick }}" style="min-height:40px;padding:8px 16px;background:transparent;border:1px solid var(--rule);border-radius:999px;white-space:nowrap;font-family:var(--font-text);font-size:var(--body-sm);color:var(--text-body);cursor:pointer" style-hover="border-color:var(--action-quiet-border);color:var(--text-heading)">{{ c.label }}</button></sc-if>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:900,&quot;height&quot;:80},&quot;label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;options&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[]&quot;},&quot;value&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;onChange&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(v: string) =&gt; void&quot;}}">
+class Component extends DCLogic {
+  state = { local: 'All' };
+  renderVals() {
+    const opts = [...(this.props.noAll ? [] : ['All']), ...(this.props.options || ['Retreat', 'Festival', 'Pilgrimage', 'Living Flame Group', 'Talk/Course', 'Social'])];
+    const value = this.props.value ?? this.state.local;
+    const onChange = this.props.onChange || ((v) => this.setState({ local: v }));
+    return { label: this.props.label || '', chips: opts.map(o => ({ label: o, on: o === value, off: o !== value, pick: () => onChange(o) })) };
+  }
+}
+</script>
+</body>
+</html>

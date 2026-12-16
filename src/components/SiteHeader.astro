@@ -1,0 +1,48 @@
+---
+import Button from './Button.astro';
+import { NAV, activeSection } from '../lib/site.js';
+
+const active = activeSection(Astro.url.pathname);
+---
+<header class="site-header">
+  <div class="site-header-bar">
+    <a class="brand" href="/">
+      <img src="/shield.png" alt="Discalced Carmelites" />
+      <span style="display:flex;flex-direction:column;line-height:1">
+        <span class="brand-name">Carmelite Encounter</span>
+        <span class="brand-kicker"><span>Young adults &amp; vocations</span><span class="brand-place">UK &amp; Ireland</span></span>
+      </span>
+    </a>
+    <nav class="site-nav-desktop" aria-label="Primary">
+      {NAV.map((item) => (
+        <a class:list={['nav-link', item.key === active && 'is-active']} href={item.href}>{item.label}</a>
+      ))}
+      <span class="nav-cta"><Button label="Get in touch" href="/contact" /></span>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>Menu</button>
+  </div>
+  <nav id="mobile-nav" class="site-nav-mobile" aria-label="Mobile" data-mobile-nav>
+    {NAV.map((item) => (
+      <a class:list={['mobile-link', item.key === active && 'is-active']} href={item.href}>{item.label}</a>
+    ))}
+    <div class="mobile-cta"><Button label="Get in touch" href="/contact" block /></div>
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const nav = document.querySelector('[data-mobile-nav]');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? 'Close' : 'Menu';
+    });
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = 'Menu';
+      });
+    });
+  }
+</script>

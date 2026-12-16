@@ -1,0 +1,37 @@
+---
+import { CONTACT } from '../lib/site.js';
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-lockup">
+          <img class="footer-shield" src="/shield.png" alt="" />
+          <span class="footer-title">Carmelite Encounter</span>
+        </div>
+        <span class="footer-blurb">The Discalced Carmelite mission for young adults and vocations in the UK and Ireland.</span>
+        <span class="footer-blurb">Join the community on WhatsApp for announcements, local groups and friendship.</span>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">Contact</span>
+        <a class="footer-link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <a class="footer-link" href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer">Join on WhatsApp · {CONTACT.whatsapp}</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">Follow</span>
+        {CONTACT.socials.map((social) => (
+          <a class="footer-link" href={social.href} target="_blank" rel="noopener noreferrer">{social.label} · {social.handle}</a>
+        ))}
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">More</span>
+        <a class="footer-link" href="/policies">Policies</a>
+        <a class="footer-link" href="/support">Support us</a>
+        <a class="footer-link" href="https://www.carmelite.uk.net/" target="_blank" rel="noopener noreferrer">Carmelites in Britain ↗</a>
+        <a class="footer-link" href="https://ocd.ie/" target="_blank" rel="noopener noreferrer">Anglo-Irish Province ↗</a>
+      </div>
+    </div>
+    <p class="footer-safe">Safeguarding is at the heart of everything we do. <a href="/policies">Read our policies and how to raise a concern.</a></p>
+    <p class="footer-legal">© Order of the Discalced Carmelites. Registered charity no. 272242</p>
+  </div>
+</footer>

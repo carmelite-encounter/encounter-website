@@ -1,0 +1,28 @@
+---
+const { policy } = Astro.props;
+const ready = policy.href && policy.href !== '#';
+---
+<div class="policy">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <span class="policy-title">{policy.title}</span>
+    <span style="font-size:var(--body-sm);line-height:var(--body-sm-lh)">{policy.summary}</span>
+  </div>
+  <div class="policy-actions">
+    <span style="display:flex;flex-direction:column;font-size:14px;line-height:1.5" class="muted">
+      {policy.updated && <span>Updated {policy.updated}</span>}
+      {policy.version && <span>Version {policy.version}</span>}
+    </span>
+    <span class="policy-links">
+      {ready ? (
+        <a class="text-link" href={policy.href}>View</a>
+      ) : (
+        <span class="text-link" style="color:var(--text-muted);cursor:default">View</span>
+      )}
+      {ready ? (
+        <a class="pdf-link" href={policy.href} download>PDF ↓</a>
+      ) : (
+        <span class="pdf-link" style="opacity:.55;cursor:default" title="PDF not yet published">PDF ↓</span>
+      )}
+    </span>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { BANK } from '../lib/site.js';
+---
+<Base title="Support us" description="Donate to Encounter, the Provincial Young Adult Ministry of the Anglo-Irish Province of Discalced Carmelites.">
+  <section class="wrap wrap-narrow pad split start">
+    <div>
+      <p class="eyebrow" style="margin-bottom:var(--space-4)">Support us</p>
+      <h1 class="display display-1">Help keep the flame alight.</h1>
+      <p class="lede">Donate to Encounter, the Provincial Young Adult Ministry of the Anglo-Irish Province of Discalced Carmelites.</p>
+    </div>
+    <div class="bank">
+      <p class="kicker" style="margin:0 0 var(--space-4)">Donate by bank transfer</p>
+      <dl style="margin:0">
+        {BANK.map((row) => (
+          <div class="bank-row">
+            <dt style="font-size:var(--body-sm)" class="muted">{row.k}</dt>
+            <dd>{row.v}</dd>
+          </div>
+        ))}
+      </dl>
+      <p style="margin:var(--space-4) 0 0;font-size:15px" class="muted">Use IBAN and SWIFT for payments from outside the UK.</p>
+    </div>
+  </section>
+</Base>

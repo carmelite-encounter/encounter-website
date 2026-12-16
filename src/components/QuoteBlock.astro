@@ -1,0 +1,17 @@
+---
+const { quote, cite = '', eyebrow = '', tone = 'dark' } = Astro.props;
+---
+{tone === 'light' ? (
+  <figure class="quote-light">
+    <blockquote>{quote}</blockquote>
+    {cite && <figcaption>{cite}</figcaption>}
+  </figure>
+) : (
+  <figure class="quote-dark">
+    <div class="quote-dark-inner">
+      {eyebrow && <p class="on-dark-kicker" style="margin-bottom:var(--space-5)">{eyebrow}</p>}
+      <blockquote>{quote}</blockquote>
+      {cite && <figcaption class="quote-cite">{cite}</figcaption>}
+    </div>
+  </figure>
+)}

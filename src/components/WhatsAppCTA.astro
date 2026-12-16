@@ -1,0 +1,28 @@
+---
+import Button from './Button.astro';
+import SectionHeader from './SectionHeader.astro';
+import { CONTACT } from '../lib/site.js';
+
+const {
+  variant = 'steps',
+  eyebrow = 'The Encounter WhatsApp Community',
+  title = 'Join the community.',
+  intro = 'Young adults and Friars across the UK and Ireland — announcements, local groups and friendship, all in one place.',
+} = Astro.props;
+const showSocials = variant === 'strip';
+---
+<section class="band">
+  <div class="band-inner">
+    <SectionHeader tone="dark" eyebrow={eyebrow} title={title} intro={intro} />
+    <div class="center-row">
+      <Button variant="on-dark" label="Request to join" href={CONTACT.whatsappUrl} />
+    </div>
+    {showSocials && (
+      <div class="social-row">
+        {CONTACT.socials.map((social) => (
+          <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label} ↗</a>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

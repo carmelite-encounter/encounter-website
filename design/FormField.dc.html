@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<label style="display:grid;gap:var(--space-2);font-family:var(--font-text)">
+<span style="font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label)">{{ label }}</span>
+<sc-if value="{{ isInput }}" hint-placeholder-val="{{ true }}"><input type="{{ type }}" name="{{ name }}" placeholder="{{ placeholder }}" style="width:100%;min-height:52px;font-family:var(--font-text);font-size:var(--body);padding:12px 16px;background:var(--surface-raised);border:1px solid var(--rule);border-radius:var(--radius-1);color:var(--text-heading);outline:none" style-focus="border-color:var(--focus-ring);box-shadow:0 0 0 3px rgba(168,118,62,.18)"></sc-if>
+<sc-if value="{{ isSelect }}"><select name="{{ name }}" style="width:100%;min-height:52px;font-family:var(--font-text);font-size:var(--body);padding:12px 16px;background:var(--surface-raised);border:1px solid var(--rule);border-radius:var(--radius-1);color:var(--text-heading);outline:none" style-focus="border-color:var(--focus-ring)"><option value="">{{ placeholder }}</option><sc-for list="{{ options }}" as="o"><option value="{{ o }}">{{ o }}</option></sc-for></select></sc-if>
+<sc-if value="{{ isTextarea }}"><textarea name="{{ name }}" placeholder="{{ placeholder }}" rows="5" style="width:100%;font-family:var(--font-text);font-size:var(--body);line-height:var(--body-lh);padding:12px 16px;background:var(--surface-raised);border:1px solid var(--rule);border-radius:var(--radius-1);color:var(--text-heading);outline:none;resize:vertical" style-focus="border-color:var(--focus-ring)"></textarea></sc-if>
+<sc-if value="{{ hint }}"><span style="font-size:15px;line-height:1.5;color:var(--text-muted)">{{ hint }}</span></sc-if>
+</label>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:120},&quot;label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Your name&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;type&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;text&quot;,&quot;email&quot;,&quot;tel&quot;,&quot;select&quot;,&quot;textarea&quot;],&quot;default&quot;:&quot;text&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;name&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;name&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;placeholder&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;First and last name&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;hint&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;options&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[]&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const type = this.props.type || 'text';
+    return {
+      label: this.props.label || 'Your name', type, name: this.props.name || '', placeholder: this.props.placeholder || '',
+      options: this.props.options || [], hint: this.props.hint || '',
+      isInput: !['select', 'textarea'].includes(type), isSelect: type === 'select', isTextarea: type === 'textarea',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+---
+const { member } = Astro.props;
+---
+<a class="member-card" href={`/members/${member.id}`}>
+  <div class="member-photo">
+    {member.photo ? (
+      <img src={member.photo} alt={member.name} />
+    ) : (
+      <span class="photo-fallback">
+        <img src="/shield.png" alt="" />
+        <span class="kicker">Photo</span>
+      </span>
+    )}
+  </div>
+  <div class="member-body">
+    <span class="kicker">{member.title}</span>
+    <span class="member-name">{member.name}</span>
+    <span style="font-size:15px" class="muted">{member.house}</span>
+    <span style="margin-top:6px;font-size:var(--body-sm);line-height:var(--body-sm-lh)">{member.bio}</span>
+    <span class="more">Read more →</span>
+  </div>
+</a>

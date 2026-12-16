@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PolicyRow from '../components/PolicyRow.astro';
+import { CONTACT, POLICY_CATEGORIES, POLICIES, SAFEGUARDING } from '../lib/site.js';
+
+const groups = POLICY_CATEGORIES.map((category) => ({
+  cat: category,
+  items: POLICIES.filter((policy) => policy.cat === category && policy.href && policy.href !== '#'),
+})).filter((group) => group.items.length);
+---
+<Base title="Policies" description="Safeguarding and the policies that keep everyone who takes part in Encounter safe.">
+  <section class="wrap page-hero">
+    <p class="eyebrow" style="margin-bottom:var(--space-4)">Policies</p>
+    <h1 class="display display-1">Keeping everyone safe.</h1>
+  </section>
+  <section class="wrap policy-statement">
+    <figure class="story-passage">
+      <blockquote>
+        <p>“All must be friends, all must be loved, all must be held dear, all must be helped.”</p>
+      </blockquote>
+      <figcaption>St Teresa of Ávila</figcaption>
+    </figure>
+    <div class="story-body">
+      <p>We recognise every young adult as a gift from God, and we value and encourage their safe participation in all activities that enhance their spiritual, physical, emotional, intellectual, and social development.</p>
+    </div>
+    <h2 class="display display-2">Statement on safeguarding.</h2>
+    <div class="story-body">
+      <p>In the Young Adult Ministry of the Discalced Carmelite Friars we are committed to creating sacred and safe spaces where the desire for God in each young person is awakened, nurtured and protected. We are committed to ensuring the safety and well-being of all who join us at the weekly Living Flame in Kensington, at our gatherings in Oxford and Gerrards Cross, on our Advent and Lenten Retreats, on pilgrimage, and in our online community.</p>
+      <p>For us, safeguarding is a core part of our mission to be a safe and sacred community. Carmelite spirituality is founded on prayer as friendship with God, “an intimate sharing between friends”, and on the conviction that God dwells in the centre of every soul. Because of this, we receive every person who comes to us as a temple of the living God, whose dignity and freedom must be reverenced and protected. The trust that young people place in us when they open their hearts in prayer, in spiritual accompaniment and on retreat is a sacred trust, and it must never be misused.</p>
+      <p>For us, safeguarding is not a policy on a shelf or a box-ticking exercise. It is a living commitment: careful recruitment and training of all who lead, clear boundaries in pastoral and spiritual care, thoughtful planning of every gathering, and a readiness to listen, to believe and to act whenever a concern is raised. We follow the National Safeguarding Standards of the Catholic Church in England and Wales, and we seek to foster a genuine spirituality of care in which everyone is responsible for the safety of everyone else.</p>
+      <p>As a community of friars, young adults, leaders and volunteers, this work is challenging and demanding. But it is a journey we gladly undertake: a journey towards a sacred and safe place where young people can grow in prayer, in friendship and in the freedom of the children of God.</p>
+    </div>
+    <p class="policy-sign">
+      <span class="policy-sign-name">{SAFEGUARDING.name}</span>
+      <span>{SAFEGUARDING.role}</span>
+      <span>{SAFEGUARDING.province}</span>
+      <span>{SAFEGUARDING.date}</span>
+    </p>
+  </section>
+  <section class="wrap" style="padding-bottom:var(--space-9)">
+    {groups.map((group) => (
+      <div style="margin-top:var(--space-7)">
+        <p class="eyebrow" style="padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong)">{group.cat}</p>
+        {group.items.map((policy) => <PolicyRow policy={policy} />)}
+      </div>
+    ))}
+    <div class="story-body" style="margin-top:var(--space-8)">
+      <p>If you have a concern to report, email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
+    </div>
+  </section>
+</Base>

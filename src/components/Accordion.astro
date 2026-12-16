@@ -1,0 +1,40 @@
+---
+const { items = [] } = Astro.props;
+---
+<div class="accordion" data-accordion>
+  {items.map((item, index) => (
+    <div class="acc-item">
+      <button type="button" class="acc-btn" aria-expanded={index === 0 ? 'true' : 'false'}>
+        <span>{item.q}</span>
+        <span class="acc-mark" aria-hidden="true">{index === 0 ? '−' : '+'}</span>
+      </button>
+      <div class="acc-panel" hidden={index !== 0}>
+        <p>{item.a}</p>
+      </div>
+    </div>
+  ))}
+</div>
+<script>
+  document.querySelectorAll('[data-accordion]').forEach((root) => {
+    if (root.dataset.bound) return;
+    root.dataset.bound = 'true';
+    root.querySelectorAll('.acc-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        root.querySelectorAll('.acc-btn').forEach((other) => {
+          other.setAttribute('aria-expanded', 'false');
+          const mark = other.querySelector('.acc-mark');
+          if (mark) mark.textContent = '+';
+          if (other.nextElementSibling) other.nextElementSibling.hidden = true;
+        });
+        if (!open) {
+          btn.setAttribute('aria-expanded', 'true');
+          const mark = btn.querySelector('.acc-mark');
+          if (mark) mark.textContent = '−';
+          if (panel) panel.hidden = false;
+        }
+      });
+    });
+  });
+</script>

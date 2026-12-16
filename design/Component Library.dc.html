@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/tokens/colors.css">
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/tokens/typography.css">
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+<style>body{margin:0;background:#F6EADB}*{box-sizing:border-box}a{color:#5C1512}a:hover{color:#7A2A28}</style>
+</helmet>
+<div style="background:var(--surface-page);color:var(--text-body);font-family:var(--font-text);font-size:var(--body);line-height:var(--body-lh);padding-bottom:var(--space-9)">
+<header style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) var(--space-6)">
+<p style="margin:0 0 var(--space-3);font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;color:var(--label)">Carmelite Encounter · v2</p>
+<h1 style="margin:0;font-family:var(--font-display);font-style:italic;font-weight:300;font-size:var(--display-1);line-height:var(--display-1-lh);color:var(--text-heading)">Component library</h1>
+<p style="margin:var(--space-4) 0 0;max-width:var(--measure-wide);font-size:var(--body-lg)">Every page on the site is assembled from these. Each is its own file (e.g. <code>EventCard.dc.html</code>) and styles only with Carmelite tokens.</p>
+</header>
+
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-7) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">01 · Button <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">Button.dc.html</code></p>
+<div style="display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center">
+<dc-import name="Button" label="Primary" hint-size="140px,48px"></dc-import>
+<dc-import name="Button" variant="secondary" label="Secondary" hint-size="160px,48px"></dc-import>
+<dc-import name="Button" variant="text" label="Text link" hint-size="140px,44px"></dc-import>
+<div style="padding:var(--space-4);background:var(--surface-dark)"><dc-import name="Button" variant="on-dark" label="On dark" hint-size="150px,48px"></dc-import></div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">02 · Navigation <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">SiteHeader.dc.html</code></p>
+<div style="border:1px solid var(--rule)"><dc-import name="SiteHeader" active="events" hint-size="100%,77px"></dc-import></div>
+<p style="margin:var(--space-3) 0 0;font-size:15px;color:var(--text-muted)">Collapses to a Menu button below 1080px. Policies lives in the footer.</p>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">03 · Section header <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">SectionHeader.dc.html</code></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:var(--space-5)">
+<div style="padding:var(--space-6);background:var(--surface-raised)"><dc-import name="SectionHeader" eyebrow="Light · left" title="Encounter events" intro="Optional intro line." hint-size="100%,200px"></dc-import></div>
+<div style="padding:var(--space-6);background:var(--surface-dark)"><dc-import name="SectionHeader" tone="dark" eyebrow="Dark · centre" title="Join the community." hint-size="100%,160px"></dc-import></div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">04 · Event card <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">EventCard.dc.html</code></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-5);align-items:start">
+<dc-import name="EventCard" event="{{ ev }}" hint-size="100%,620px"></dc-import>
+<div style="grid-column:span 2;min-width:0"><p style="margin:0 0 var(--space-2);font-size:15px;color:var(--text-muted)">layout="row"</p><div style="border-top:1px solid var(--rule-strong)"><dc-import name="EventCard" layout="row" event="{{ ev }}" hint-size="100%,120px"></dc-import><dc-import name="EventCard" layout="row" past="{{ true }}" event="{{ pastEv }}" hint-size="100%,120px"></dc-import></div></div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">05 · Event detail header <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">EventHero.dc.html</code></p>
+<dc-import name="EventHero" event="{{ ev }}" hint-size="100%,760px"></dc-import>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">06 · Member card <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">MemberCard.dc.html</code></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--space-5)">
+<sc-for list="{{ members }}" as="m" hint-placeholder-count="3"><dc-import name="MemberCard" member="{{ m }}" hint-size="100%,560px"></dc-import></sc-for>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">07 · Resource card <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">ResourceCard.dc.html</code></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--space-5)">
+<sc-for list="{{ resources }}" as="r" hint-placeholder-count="4"><dc-import name="ResourceCard" resource="{{ r }}" hint-size="100%,300px"></dc-import></sc-for>
+</div>
+<p style="margin:var(--space-3) 0 0;font-size:15px;color:var(--text-muted)">Video · Book · Article · Download. Books and downloads sit on the dark ground.</p>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">08 · Policy document row <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">PolicyRow.dc.html</code></p>
+<sc-for list="{{ policies }}" as="p" hint-placeholder-count="2"><dc-import name="PolicyRow" policy="{{ p }}" hint-size="100%,110px"></dc-import></sc-for>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">09 · Quote block <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">QuoteBlock.dc.html</code></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-5);align-items:center">
+<dc-import name="QuoteBlock" hint-size="100%,440px"></dc-import>
+<dc-import name="QuoteBlock" tone="light" quote="[A pull quote from a testimony.]" cite="[Name] · [Role]" hint-size="100%,200px"></dc-import>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">10 · Form fields <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">FormField.dc.html</code></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--space-5)">
+<dc-import name="FormField" label="Your name" placeholder="First and last name" hint-size="100%,84px"></dc-import>
+<dc-import name="FormField" label="Email" type="email" placeholder="you@example.com" hint="We’ll only use this to reply." hint-size="100%,110px"></dc-import>
+<dc-import name="FormField" label="I’m interested in…" type="select" placeholder="Choose one" options="{{ interests }}" hint-size="100%,84px"></dc-import>
+<dc-import name="FormField" label="Message" type="textarea" placeholder="How can we help?" hint-size="100%,190px"></dc-import>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">11 · Filter chips &amp; accordion <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">FilterChips · Accordion</code></p>
+<div style="display:grid;gap:var(--space-6)">
+<dc-import name="FilterChips" hint-size="100%,40px"></dc-import>
+<dc-import name="Accordion" hint-size="100%,220px"></dc-import>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">12 · WhatsApp CTA block <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">WhatsAppCTA.dc.html</code></p>
+<dc-import name="WhatsAppCTA" hint-size="100%,700px"></dc-import>
+<div style="margin-top:var(--space-5)"><dc-import name="WhatsAppCTA" variant="strip" title="Join the Encounter community." hint-size="100%,460px"></dc-import></div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--page-gutter) 0">
+<p style="margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:30px;color:var(--text-heading)">13 · Footer <code style="float:right;font-family:var(--font-text);font-size:14px;color:var(--text-muted)">SiteFooter.dc.html</code></p>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { d: null };
+  componentDidMount() { import(new URL('site-data.js', document.baseURI).href).then(m => this.setState({ d: m.default })); }
+  renderVals() {
+    const d = this.state.d || { EVENTS: [], MEMBERS: [], RESOURCES: [], POLICIES: [] };
+    const pick = (t) => d.RESOURCES.find(r => r.type === t);
+    return {
+      blocks: [],
+      ev: d.EVENTS[0], pastEv: d.EVENTS.find(e => e.id === 'encounter-festival-2026'),
+      members: d.MEMBERS.slice(0, 4),
+      resources: [pick('Video series'), pick('Books'), pick('Articles'), pick('Downloads')].filter(Boolean),
+      policies: d.POLICIES.slice(0, 2),
+      interests: ['Events', 'Living Flame Groups', 'Vocations', 'Spiritual direction', 'Other'],
+    };
+  }
+}
+</script>
+</body>
+</html>

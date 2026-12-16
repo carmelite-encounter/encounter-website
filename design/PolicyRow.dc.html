@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--space-3) var(--space-6);align-items:center;padding:var(--space-5) 0;border-bottom:1px solid var(--rule);font-family:var(--font-text)">
+<div style="display:flex;flex-direction:column;gap:4px;grid-column:span 2">
+<span style="font-family:var(--font-display);font-size:26px;line-height:1.15;color:var(--text-heading)">{{ p.title }}</span>
+<span style="font-size:var(--body-sm);line-height:var(--body-sm-lh);color:var(--text-body)">{{ p.summary }}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-5)">
+<span style="display:flex;flex-direction:column;font-size:14px;line-height:1.5;color:var(--text-muted)"><span>Updated {{ p.updated }}</span><span>Version {{ p.version }}</span></span>
+<span style="display:flex;gap:var(--space-4)">
+<a href="{{ p.href }}" style="display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--link);text-decoration:none" style-hover="color:var(--link-hover)">View</a>
+<a href="{{ p.href }}" download style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--action-quiet-border);border-radius:var(--radius-1);font-family:var(--font-display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-heading);text-decoration:none" style-hover="background:var(--text-heading);color:var(--cream-1)">PDF ↓</a>
+</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:960,&quot;height&quot;:140},&quot;policy&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;Policy&quot;}}">
+const SAMPLE = { title: 'Safeguarding Policy', summary: 'How we keep everyone safe across all Encounter activity.', updated: '[DD Month YYYY]', version: '[v1.0]', href: '#' };
+class Component extends DCLogic {
+  renderVals() { return { p: this.props.policy || SAMPLE }; }
+}
+</script>
+</body>
+</html>

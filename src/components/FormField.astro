@@ -1,0 +1,16 @@
+---
+const { label, type = 'text', name, placeholder = '', hint = '', options = [], required = false } = Astro.props;
+const input = !['select', 'textarea'].includes(type);
+---
+<label class="field">
+  <span class="label">{label}</span>
+  {input && <input type={type} name={name} placeholder={placeholder} required={required} autocomplete={name === 'email' ? 'email' : name === 'name' ? 'name' : undefined} />}
+  {type === 'select' && (
+    <select name={name} required={required}>
+      <option value="">{placeholder}</option>
+      {options.map((option) => <option value={option}>{option}</option>)}
+    </select>
+  )}
+  {type === 'textarea' && <textarea name={name} placeholder={placeholder} rows="5" required={required}></textarea>}
+  {hint && <span style="font-size:15px;line-height:1.5" class="muted">{hint}</span>}
+</label>

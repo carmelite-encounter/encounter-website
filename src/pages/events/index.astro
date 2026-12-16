@@ -1,0 +1,274 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import { CONTACT, EVENTS, isPast } from '../../lib/site.js';
+
+const calendarEvents = EVENTS.map((event) => ({
+  id: event.id,
+  title: event.title,
+  subtitle: event.subtitle || '',
+  type: event.type,
+  start: event.start,
+  end: event.end,
+  dateLabel: event.dateLabel || '',
+  time: event.time || '',
+  venue: event.venue || '',
+  address: event.address || '',
+  online: !!event.online,
+  description: event.description || '',
+  cost: event.cost || '',
+  bookingUrl: event.bookingUrl || '',
+  bookingLabel: event.bookingLabel || '',
+  contact: event.contact || '',
+  agenda: event.agenda || [],
+  travel: event.travel || '',
+  faqs: event.faqs || [],
+  past: isPast(event),
+}));
+---
+<Base title="Events" description="Retreats, pilgrimages, Living Flame Groups and time together with Carmelite Encounter.">
+  <section class="wrap page-hero page-hero-wide">
+    <p class="eyebrow" style="margin-bottom:var(--space-4)">Events</p>
+    <h1 class="display display-1">Retreats, pilgrimages and time together.</h1>
+    <p class="lede">Every new event is announced first in the Encounter WhatsApp Community.</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom:var(--space-7)" data-events>
+    <div class="cal">
+      <div class="cal-nav">
+        <button class="cal-btn" type="button" data-prev aria-label="Previous month">←</button>
+        <p data-month class="display display-3" style="font-style:italic;margin:0"></p>
+        <button class="cal-btn" type="button" data-next aria-label="Next month">→</button>
+      </div>
+      <div class="cal-grid" data-cal-grid></div>
+      <div class="month-agenda" data-month-agenda hidden></div>
+      <p class="event-prompt" data-month-empty hidden>Nothing scheduled this month.</p>
+    </div>
+
+    <p class="event-prompt" data-prompt>Choose an event to see the details.</p>
+    <article class="event-detail" data-detail hidden aria-live="polite"></article>
+    <script is:inline type="application/json" id="events-json" set:html={JSON.stringify(calendarEvents)}></script>
+  </section>
+
+  <section class="sunken">
+    <div class="wrap pad">
+      <SectionHeader wide eyebrow="Regular group" title="Living Flame" intro="Friday evenings at 7.45pm, at Our Lady of Mount Carmel and St Simon Stock, Kensington W8 4BB.<br>Each month takes one idea from the Carmelite tradition and stays with it: the Word, the School, the World, and the Flame." />
+      <div style="margin-top:var(--space-5)">
+        <Button variant="text" label="Ask to join" href={CONTACT.whatsappUrl} />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const root = document.querySelector('[data-events]');
+  const dataEl = document.getElementById('events-json');
+  if (root && dataEl) {
+    const events = JSON.parse(dataEl.textContent || '[]');
+    const now = new Date();
+    let year = now.getFullYear();
+    let month = now.getMonth();
+    let selected = '';
+    const monthLabel = root.querySelector('[data-month]');
+    const grid = root.querySelector('[data-cal-grid]');
+    const agenda = root.querySelector('[data-month-agenda]');
+    const monthEmpty = root.querySelector('[data-month-empty]');
+    const prompt = root.querySelector('[data-prompt]');
+    const detail = root.querySelector('[data-detail]');
+
+    const bookHref = (event) => {
+      const url = event.bookingUrl;
+      if (!url || url === '#') return '/contact';
+      if (url.startsWith('#/')) return `/${url.slice(2)}`;
+      return url;
+    };
+    const whereOf = (event) => {
+      if (event.online) return ['Online'];
+      return [event.venue, event.address].filter(Boolean);
+    };
+    const add = (parent, tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      parent.append(node);
+      return node;
+    };
+    const eventButton = (event) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `cal-event${event.past ? ' is-past' : ''}${event.id === selected ? ' is-on' : ''}`;
+      button.textContent = event.title;
+      button.setAttribute('aria-pressed', event.id === selected ? 'true' : 'false');
+      button.addEventListener('click', () => select(event.id, true));
+      return button;
+    };
+
+    const renderDetail = () => {
+      const event = events.find((item) => item.id === selected);
+      prompt.hidden = !!event;
+      detail.hidden = !event;
+      detail.replaceChildren();
+      if (!event) return;
+      add(detail, 'p', 'kicker', event.type);
+      add(detail, 'h2', 'event-detail-title', event.title);
+      if (event.subtitle) add(detail, 'p', 'event-detail-sub', event.subtitle);
+      if (event.past) add(detail, 'p', 'event-note', 'This event has taken place.');
+      const facts = [
+        ['When', event.dateLabel ? [event.dateLabel] : []],
+        ['Time', event.time ? [event.time] : []],
+        ['Where', whereOf(event)],
+        ['Cost', event.cost ? [event.cost] : []],
+      ].filter(([, lines]) => lines.length);
+      if (facts.length) {
+        const list = add(detail, 'dl', 'event-facts');
+        facts.forEach(([label, lines]) => {
+          const row = add(list, 'div', 'event-fact');
+          add(row, 'dt', '', label);
+          const value = add(row, 'dd');
+          lines.forEach((line) => add(value, 'span', '', line));
+        });
+      }
+      if (event.description) add(detail, 'p', '', event.description);
+      if (event.travel) add(detail, 'p', '', event.travel);
+      if (event.agenda.length) {
+        add(detail, 'p', 'kicker', 'The day');
+        const agenda = add(detail, 'ol', 'timeline');
+        event.agenda.forEach((item) => {
+          const row = add(agenda, 'li');
+          add(row, 'time', '', item.time);
+          add(row, 'span', '', item.item);
+        });
+      }
+      if (event.faqs.length) {
+        add(detail, 'p', 'kicker', 'Questions');
+        event.faqs.forEach((faq) => {
+          add(detail, 'p', 'event-q', faq.q);
+          add(detail, 'p', '', faq.a);
+        });
+      }
+      if (event.contact) {
+        const line = add(detail, 'p', 'event-contact');
+        line.append('Questions: ');
+        const mail = add(line, 'a', '', event.contact);
+        mail.href = `mailto:${event.contact}`;
+      }
+      if (!event.past && event.bookingUrl) {
+        const href = bookHref(event);
+        const link = add(detail, 'a', 'btn btn-primary', event.bookingLabel || 'Book');
+        link.href = href;
+        if (/^https?:\/\//.test(href)) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+      }
+    };
+
+    const renderCalendar = () => {
+      monthLabel.textContent = `${MONTHS[month]} ${year}`;
+      const lead = (new Date(year, month, 1).getDay() + 6) % 7;
+      const days = new Date(year, month + 1, 0).getDate();
+      const total = Math.ceil((lead + days) / 7) * 7;
+      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      grid.replaceChildren();
+      ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((label) => {
+        add(grid, 'div', 'cal-dow', label);
+      });
+      let shown = 0;
+      for (let i = 0; i < total; i++) {
+        const date = new Date(Date.UTC(year, month, i - lead + 1));
+        const inMonth = i >= lead && i < lead + days;
+        const key = date.toISOString().slice(0, 10);
+        const cell = add(grid, 'div', 'cal-cell');
+        cell.style.background = inMonth ? 'var(--surface-raised)' : 'var(--cream-2)';
+        if (inMonth && key === today) cell.classList.add('is-today');
+        const num = add(cell, 'span', '', String(date.getUTCDate()));
+        num.style.color = inMonth ? 'var(--text-heading)' : 'var(--cream-4)';
+        if (inMonth) {
+          events
+            .filter((event) => event.start && key >= event.start && key <= (event.end || event.start))
+            .forEach((event) => {
+              shown += 1;
+              cell.append(eventButton(event));
+            });
+        }
+      }
+      monthEmpty.hidden = shown > 0;
+      const monthKey = `${year}-${String(month + 1).padStart(2, '0')}`;
+      const monthStart = `${monthKey}-01`;
+      const monthEnd = `${monthKey}-${String(days).padStart(2, '0')}`;
+      const inMonth = events
+        .filter((event) => event.start && event.start <= monthEnd && (event.end || event.start) >= monthStart)
+        .sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
+      agenda.replaceChildren();
+      inMonth.forEach((event) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `agenda-item${event.id === selected ? ' is-on' : ''}`;
+        button.setAttribute('aria-pressed', event.id === selected ? 'true' : 'false');
+        add(button, 'span', 'agenda-title', event.title);
+        const meta = [event.dateLabel, event.time].filter(Boolean).join(' · ');
+        if (meta) add(button, 'span', 'agenda-meta', meta);
+        button.addEventListener('click', () => select(event.id, true));
+        agenda.append(button);
+      });
+      agenda.hidden = inMonth.length === 0;
+    };
+
+    const apply = () => {
+      renderCalendar();
+      renderDetail();
+    };
+
+    const select = (id, scroll) => {
+      selected = id;
+      const event = events.find((item) => item.id === id);
+      if (event && event.start) {
+        const [y, m] = event.start.split('-').map(Number);
+        year = y;
+        month = m - 1;
+      }
+      history.replaceState(null, '', `#${id}`);
+      apply();
+      if (scroll) detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    const fromHash = location.hash.slice(1);
+    if (events.some((event) => event.id === fromHash)) {
+      selected = fromHash;
+      const opened = events.find((event) => event.id === fromHash);
+      if (opened && opened.start) {
+        const [y, m] = opened.start.split('-').map(Number);
+        year = y;
+        month = m - 1;
+      }
+    }
+
+    window.addEventListener('hashchange', () => {
+      const id = location.hash.slice(1);
+      if (!events.some((event) => event.id === id)) return;
+      selected = id;
+      const opened = events.find((event) => event.id === id);
+      if (opened && opened.start) {
+        const [y, m] = opened.start.split('-').map(Number);
+        year = y;
+        month = m - 1;
+      }
+      apply();
+    });
+
+    root.querySelector('[data-prev]').addEventListener('click', () => {
+      month -= 1;
+      if (month < 0) { month = 11; year -= 1; }
+      apply();
+    });
+    root.querySelector('[data-next]').addEventListener('click', () => {
+      month += 1;
+      if (month > 11) { month = 0; year += 1; }
+      apply();
+    });
+    apply();
+    if (selected) detail.scrollIntoView({ block: 'nearest' });
+  }
+</script>

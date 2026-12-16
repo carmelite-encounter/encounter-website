@@ -1,0 +1,26 @@
+:root{
+--font-display:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+--font-text:"EB Garamond",Garamond,"Times New Roman",serif;
+
+/* display — the italic voice of the posters */
+--display-1:clamp(52px,7.4vw,104px); /* @kind font */
+--display-1-lh:.98; /* @kind other */
+--display-2:clamp(40px,5vw,68px); /* @kind font */
+--display-2-lh:1.04; /* @kind other */
+--display-3:clamp(30px,3.2vw,42px); /* @kind font */
+--display-3-lh:1.12; /* @kind other */
+
+/* text */
+--body-lg:22px;
+--body-lg-lh:1.62; /* @kind other */
+--body:19px;
+--body-lh:1.7; /* @kind other */
+--body-sm:16px;
+--body-sm-lh:1.6; /* @kind other */
+
+/* eyebrow / small-caps labels — wide tracking, always uppercase */
+--label-size:13px;--label-tracking:.24em;
+--label-size-sm:11px;--label-tracking-sm:.2em;
+
+--display-tracking:-.01em;
+}

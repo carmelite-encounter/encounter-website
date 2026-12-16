@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<div style="border-top:1px solid var(--rule-strong);font-family:var(--font-text)">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<div style="border-bottom:1px solid var(--rule)">
+<button type="button" onClick="{{ r.toggle }}" aria-expanded="{{ r.open }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--space-5);min-height:64px;padding:var(--space-4) 0;background:transparent;border:0;text-align:left;cursor:pointer;font-family:var(--font-display);font-size:26px;line-height:1.2;color:var(--text-heading)" style-hover="color:var(--link)"><span>{{ r.q }}</span><span style="flex:none;font-size:22px;color:var(--gold-2)">{{ r.mark }}</span></button>
+<sc-if value="{{ r.open }}"><p style="margin:0;padding:0 0 var(--space-5);max-width:var(--measure-wide);font-size:var(--body);line-height:var(--body-lh);color:var(--text-body)">{{ r.a }}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:760,&quot;height&quot;:300},&quot;items&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{q:string,a:string}[]&quot;}}">
+const SAMPLE = [{ q: 'Do I need to be sure before I get in touch?', a: 'No. Getting in touch is part of discerning — it commits you to nothing.' }, { q: 'Can I visit a community?', a: 'Yes. Come-and-see visits are a normal first step.' }];
+class Component extends DCLogic {
+  state = { open: 0 };
+  renderVals() {
+    const items = this.props.items || SAMPLE;
+    return { rows: items.map((it, i) => ({ ...it, open: this.state.open === i, mark: this.state.open === i ? '−' : '+', toggle: () => this.setState(s => ({ open: s.open === i ? -1 : i })) })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+:root{
+/* base — cream / parchment */
+--cream-1:#FBF4EA;--cream-2:#F6EADB;--cream-3:#EFDFCB;--cream-4:#E4CFB6;
+/* base — brown / ink */
+--brown-1:#8A6A4B;--brown-2:#6B4A33;--brown-3:#4A2A1C;--brown-4:#3A1E16;
+/* base — dark ground (warm near-black of the posters) */
+--dark-1:#241B16;--dark-2:#1C1511;--dark-3:#17110E;--dark-4:#0F0B09;
+/* base — maroon (the shield) and gold (rules, eyebrow labels) */
+--maroon-1:#7A2A28;--maroon-2:#5C1512;--maroon-3:#43100E;
+--gold-1:#C39A63;--gold-2:#A8763E;--gold-3:#8A5F2E;
+
+/* semantic — light surfaces */
+--surface-page:var(--cream-2);
+--surface-raised:var(--cream-1);
+--surface-sunken:var(--cream-3);
+--text-body:var(--brown-2);
+--text-heading:var(--brown-4);
+--text-muted:var(--brown-1);
+--text-accent:var(--maroon-2);
+--label:var(--gold-3);
+--rule:var(--cream-4);
+--rule-strong:var(--gold-2);
+
+/* semantic — dark surfaces (silence, prayer, quotes) */
+--surface-dark:var(--dark-3);
+--surface-dark-raised:var(--dark-1);
+--text-on-dark:#F3E7D6;
+--text-on-dark-muted:#B9A793;
+--label-on-dark:var(--gold-1);
+--rule-on-dark:rgba(243,231,214,.18);
+
+/* semantic — interactive */
+--action-bg:var(--maroon-2);
+--action-fg:var(--cream-1);
+--action-bg-hover:var(--maroon-1);
+--action-quiet-border:var(--brown-1);
+--focus-ring:var(--gold-2);
+--link:var(--maroon-2);
+--link-hover:var(--maroon-1);
+}

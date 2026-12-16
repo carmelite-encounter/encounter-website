@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import QuoteBlock from '../components/QuoteBlock.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import { CARMELITE_NAV, DAY, HOUSE_CARDS, RESOURCE_TYPES, RESOURCES } from '../lib/site.js';
+---
+<Base title="Carmelites" description="The story, charism, houses and saints of the Discalced Carmelites in Britain and Ireland.">
+  <section class="hero">
+    <img class="hero-photo" src="/teresa-avila.jpg" alt="" />
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <p class="on-dark-kicker">The Discalced Carmelites</p>
+      <span class="gold-rule"></span>
+      <h1>A story that began on a mountain.</h1>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="subnav-inner">
+      {CARMELITE_NAV.map((item) => <a href={`#${item.id}`}>{item.label}</a>)}
+    </div>
+  </nav>
+
+  <section id="story" class="wrap pad">
+    <SectionHeader eyebrow="Our story" title="From the mountain to the present." />
+    <div class="story-layout">
+      <div class="story-body">
+        <p>Elijah was a prophet of the living God. On Mount Carmel he stood against the prophets of Baal and called Israel back to the Lord. The Carmelites take their name from that mountain, and their spirit from him.</p>
+        <p>What they keep from Elijah is not the fire that fell on the sacrifice. It is the silence that followed. Worn out and afraid, he fled into the desert, walked forty days, and hid in a cave on Mount Horeb. There the Lord told him to come out and stand before him. The Book of Kings tells what happened.</p>
+        <figure class="story-passage">
+          <blockquote>
+            <p>He said, “Go out and stand on the mountain before the Lord, for the Lord is about to pass by.” Now there was a great wind, so strong that it was splitting mountains and breaking rocks in pieces before the Lord, but the Lord was not in the wind; and after the wind an earthquake, but the Lord was not in the earthquake; and after the earthquake a fire, but the Lord was not in the fire; and after the fire a sound of sheer silence. When Elijah heard it, he wrapped his face in his mantle and went out and stood at the entrance of the cave.</p>
+          </blockquote>
+          <figcaption>1 Kings 19:11–13</figcaption>
+        </figure>
+        <p>Wind, earthquake, fire — and the Lord in none of them. Only afterwards, in a sound so thin it is nearly silence, does Elijah find him. That quiet is the beginning of Carmel. Prayer here is not noise and not display. It is standing before the living God, and meeting him when everything else has gone still.</p>
+        <p>Centuries later, hermits gathered on Mount Carmel to live in that same spirit: silence, solitude and prayer. Early in the thirteenth century St Albert, Patriarch of Jerusalem, gave them a Rule. It is a short formula of life: allegiance to Jesus Christ, a cell in which to ponder his law day and night, the psalms, poverty, and a small oratory in the midst of the cells. The charism is already there — prayer as a steady friendship with God, lived alone and yet together.</p>
+        <p>The mountain did not stay safe. Through the thirteenth century the hermits left Carmel for Cyprus, Sicily, England and the rest of Europe and the Rule was adapted so they could live as friars in towns. What they carried with them was the cell, the silence, and prayer at the centre.</p>
+        <p>In sixteenth-century Spain, St Teresa of Ávila and St John of the Cross called Carmel back to that first simplicity. Their reform — the Discalced, or “barefoot”, Carmelites — took up the primitive Rule again: a hidden life of prayer, poverty and friendship with God.</p>
+        <p>In the modern era that same life has been planted across the world. Friars, nuns and Secular Carmelites keep it inside ordinary days, including the friars of the Anglo-Irish Province in Britain and Ireland.</p>
+        <p>The charism was never the property of one century. What was true for Elijah is as true and as profitable now: God is not in the storm. He is found in the silence, and in prayer he is a friend. Many saints have walked that path and handed it on — among them doctors of the Church: Teresa of Ávila, John of the Cross and Thérèse of Lisieux. They are a large part of who we are today.</p>
+      </div>
+      <ol class="story-timeline" aria-label="When it happened">
+        <li><span class="story-when">9th century BC</span><span class="story-what">Elijah, and the silence</span></li>
+        <li><span class="story-when">Late 12th century</span><span class="story-what">Hermits on Mount Carmel</span></li>
+        <li><span class="story-when">1206–1214</span><span class="story-what">Rule of St Albert</span></li>
+        <li><span class="story-when">1238–1291</span><span class="story-what">Leaving Mount Carmel</span></li>
+        <li><span class="story-when">1562</span><span class="story-what">The Discalced reform</span></li>
+        <li><span class="story-when">1926 · 1970 · 1997</span><span class="story-what">Doctors of the Church</span></li>
+        <li><span class="story-when">Today</span><span class="story-what">The same charism</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="charism" class="sunken">
+    <div class="wrap pad">
+      <SectionHeader eyebrow="Our charism" title="A gift for coming closer to God." />
+      <div class="story-body">
+        <p>A charism is a gift of the Holy Spirit. It is given so that a particular way of following Christ can draw people closer to God, and, through them, draw others. It is not a style someone invents, and it is not private. The Church receives it and keeps it, because the gift was never meant for one person alone.</p>
+        <p>Ours is prayer as a real friendship with God. St Teresa of Ávila said prayer is nothing other than an intimate sharing between friends: time given to the one who loves us, to speak and to be silent, and to stay. That friendship is contemplative. It seeks God for his own sake, and it learns, as Elijah did, to find him in the silence rather than in the storm.</p>
+        <p>The Rule of St Albert already holds the whole of it: solitude and community belong together. Study, preaching, parishes and retreats come out of the prayer; they do not replace it. Friars, nuns and Secular Carmelites keep one charism in different forms of life. The same gift is there for anyone who wants to begin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="live" class="wrap pad">
+    <SectionHeader eyebrow="How we live" title="A day in the life." />
+    <div class="story-body">
+      <p>The shape of the day is how Carmelites live the charism. Friendship with God is not saved for a spare hour. The hours themselves return to him: silence before anything else is asked, the Eucharist at the centre, work carried rather than allowed to take over, the community gathered, and the night handed back to silence.</p>
+      <p>What follows is the rhythm of a friars’ house. Nuns keep the same prayer in enclosure. Secular Carmelites keep it, as they can, in the middle of an ordinary day. The shape is one.</p>
+    </div>
+    <ol class="day-list">
+      {DAY.map((hour) => (
+        <li>
+          <span class="kicker" style="padding-top:5px">{hour.when}</span>
+          <span>
+            <span class="day-name">{hour.t}</span>
+            <span class="day-text">{hour.b}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+    <p class="day-next">Those who are discerning consecrated life may visit our <a href="/vocations">Vocations page</a> to learn more.</p>
+  </section>
+
+  <section id="houses" class="sunken">
+    <div class="wrap pad">
+      <SectionHeader eyebrow="Our houses" title="Where to find us." />
+      <div class="house-grid">
+        {HOUSE_CARDS.map((house) => (
+          <div class="house-card">
+            <div class="house-photo">
+              <img src={house.image} alt={house.alt} />
+            </div>
+            <div style="padding:var(--space-5)">
+              <p class="house-name">{house.name}</p>
+              <p style="margin-top:var(--space-2);font-size:var(--body-sm);line-height:var(--body-sm-lh)">{house.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <QuoteBlock quote="“Let nothing disturb you. God alone suffices.”" cite="St Teresa of Ávila" />
+
+  <section id="deeper" class="wrap pad" data-filters>
+    <SectionHeader eyebrow="Go deeper" title="Resource library" intro="Talks, books, articles and downloads to help you pray and understand the faith." />
+    <div style="margin:var(--space-6) 0;padding:var(--space-5) 0;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule)">
+      <div class="chips" role="group" aria-label="Resource type" data-filter-group="type">
+        <button class="chip" type="button" data-value="All" aria-pressed="true">All</button>
+        {RESOURCE_TYPES.map((type) => (
+          <button class="chip" type="button" data-value={type} aria-pressed="false">{type}</button>
+        ))}
+      </div>
+    </div>
+    <div class="resource-list">
+      {RESOURCES.map((resource) => (
+        <div data-filter-item data-type={resource.type}>
+          <ResourceCard resource={resource} layout="row" />
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll('[data-filters]').forEach((root) => {
+    const groups = [...root.querySelectorAll('[data-filter-group]')];
+    const state = {};
+    groups.forEach((group) => { state[group.dataset.filterGroup] = 'All'; });
+    const apply = () => {
+      groups.forEach((group) => {
+        const key = group.dataset.filterGroup;
+        group.querySelectorAll('.chip').forEach((chip) => {
+          chip.setAttribute('aria-pressed', chip.dataset.value === state[key] ? 'true' : 'false');
+        });
+      });
+      root.querySelectorAll('[data-filter-item]').forEach((item) => {
+        item.hidden = !Object.entries(state).every(([key, value]) => value === 'All' || item.dataset[key] === value);
+      });
+    };
+    groups.forEach((group) => {
+      group.addEventListener('click', (event) => {
+        const chip = event.target.closest('.chip');
+        if (!chip) return;
+        state[group.dataset.filterGroup] = chip.dataset.value;
+        apply();
+      });
+    });
+  });
+</script>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+<style>body{margin:0;background:#E4CFB6}*{box-sizing:border-box}a{color:#5C1512}a:hover{color:#7A2A28}</style>
+</helmet>
+<div style="padding:64px;font-family:var(--font-text);color:var(--text-body)">
+<h1 style="margin:0 0 8px;font-family:var(--font-display);font-style:italic;font-weight:300;font-size:64px;line-height:1;color:var(--text-heading)">Carmelite Encounter — all screens</h1>
+<p style="margin:0 0 48px;font-size:19px">Live pages from <a href="Site.dc.html">Site.dc.html</a>, desktop 1440 and mobile 390. Components: <a href="Component Library.dc.html">Component Library</a>.</p>
+<sc-for list="{{ screens }}" as="s" hint-placeholder-count="2">
+<section id="{{ s.id }}" style="margin-bottom:96px">
+<p style="margin:0 0 16px;font-family:var(--font-display);font-size:32px;color:var(--text-heading)"><span style="display:inline-block;margin-right:12px;padding:2px 10px;background:var(--action-bg);color:var(--action-fg);font-size:18px;vertical-align:middle">{{ s.id }}</span>{{ s.label }}</p>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<iframe src="{{ s.src }}" title="{{ s.label }} desktop" loading="lazy" style="flex:none;width:1440px;height:960px;border:0;background:var(--surface-page);box-shadow:0 20px 60px rgba(58,30,22,.18)"></iframe>
+<iframe src="{{ s.src }}" title="{{ s.label }} mobile" loading="lazy" style="flex:none;width:390px;height:844px;border:0;background:var(--surface-page);box-shadow:0 20px 60px rgba(58,30,22,.18)"></iframe>
+</div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const S = [
+  ['Home', ''], ['Events — list', 'events'], ['Event detail template', 'events/advent-retreat-2026'],
+  ['Contact', 'contact'], ['Carmelites', 'carmelites'], ['Policies', 'policies'],
+  ['Members', 'members'], ['Member profile template', 'members/friar-b'],
+  ['Vocations hub', 'vocations'], ['Vocations — What a vocation is', 'vocations/what'], ['Vocations — Stages of formation', 'vocations/stages'],
+  ['Vocations — Stories (testimony)', 'vocations/stories'], ['Vocations — Questions', 'vocations/questions'],
+  ['Vocations — Come and see', 'vocations/come-and-see'], ['Vocations — Resources', 'vocations/resources'], ['Support us', 'support'],
+];
+class Component extends DCLogic {
+  renderVals() {
+    return { screens: S.map(([label, r], i) => ({ id: String(i + 1).padStart(2, '0'), label, src: 'Site.dc.html#/' + r })) };
+  }
+}
+</script>
+</body>
+</html>

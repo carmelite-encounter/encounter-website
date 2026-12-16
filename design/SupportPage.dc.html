@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<section data-screen-label="Support us" style="max-width:1180px;margin:0 auto;padding:var(--space-9) var(--page-gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--space-7) clamp(40px,6vw,88px)">
+<div>
+<p style="margin:0 0 var(--space-4);font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;color:var(--label)">Support us</p>
+<h1 style="margin:0;font-family:var(--font-display);font-style:italic;font-weight:300;font-size:var(--display-1);line-height:var(--display-1-lh);color:var(--text-heading)">Help keep the flame alight.</h1>
+<p style="margin:var(--space-5) 0 0;font-size:var(--body-lg);line-height:var(--body-lg-lh)">Donate to Encounter, the Provincial Young Adult Ministry of the Anglo-Irish Province of Discalced Carmelites.</p>
+</div>
+<div style="background:var(--surface-raised);border:1px solid var(--rule);border-top:3px solid var(--action-bg);padding:var(--space-6)">
+<p style="margin:0 0 var(--space-4);font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label)">Donate by bank transfer</p>
+<dl style="margin:0">
+<sc-for list="{{ bank }}" as="b" hint-placeholder-count="5"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--space-5);padding:var(--space-3) 0;border-bottom:1px solid var(--cream-3)"><dt style="font-size:var(--body-sm);color:var(--text-muted)">{{ b.k }}</dt><dd style="margin:0;font-size:var(--body);color:var(--text-heading);font-variant-numeric:tabular-nums;overflow-wrap:anywhere">{{ b.v }}</dd></div></sc-for>
+</dl>
+<p style="margin:var(--space-4) 0 0;font-size:15px;color:var(--text-muted)">Use IBAN and SWIFT for payments from outside the UK.</p>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return { bank: [
+      { k: 'Account name', v: 'DISCALCED CARMELITES UK (Encounter)' }, { k: 'Account number', v: '48500439' },
+      { k: 'Sort code', v: '23-05-80' }, { k: 'IBAN', v: 'GB69MYMB23058048500439' }, { k: 'SWIFT BIC', v: 'MYMBGB2L' } ] };
+  }
+}
+</script>
+</body>
+</html>

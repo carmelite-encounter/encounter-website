@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<div data-screen-label="Event detail">
+<dc-import name="EventHero" event="{{ e }}" past="{{ past }}" hint-size="100%,760px"></dc-import>
+
+<sc-if value="{{ past }}"><p style="margin:0;padding:var(--space-4) var(--page-gutter);background:var(--surface-sunken);text-align:center;font-size:var(--body-sm);color:var(--text-heading)">This event has taken place. <a href="#/events">See what’s coming up →</a></p></sc-if>
+
+<section style="max-width:1180px;margin:0 auto;padding:var(--space-9) var(--page-gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-8) clamp(40px,6vw,88px)">
+<sc-if value="{{ hasAgenda }}" hint-placeholder-val="{{ true }}">
+<div>
+<dc-import name="SectionHeader" eyebrow="The day" title="Timetable" hint-size="100%,130px"></dc-import>
+<ol style="list-style:none;margin:var(--space-6) 0 0;padding:0;border-top:1px solid var(--rule-strong)">
+<sc-for list="{{ e.agenda }}" as="a" hint-placeholder-count="6"><li style="display:grid;grid-template-columns:80px 1fr;gap:var(--space-4);padding:var(--space-4) 0;border-bottom:1px solid var(--rule)"><span style="font-family:var(--font-display);font-size:20px;color:var(--label);font-variant-numeric:tabular-nums">{{ a.time }}</span><span style="font-size:var(--body);color:var(--text-heading)">{{ a.item }}</span></li></sc-for>
+</ol>
+</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:var(--space-7)">
+<div>
+<dc-import name="SectionHeader" eyebrow="Venue &amp; travel" title="{{ e.venue }}" hint-size="100%,160px"></dc-import>
+<p style="margin:var(--space-4) 0 0;font-size:var(--body-lg);color:var(--text-heading)">{{ e.address }}</p>
+<sc-if value="{{ e.travel }}"><p style="margin:var(--space-4) 0 0">{{ e.travel }}</p></sc-if>
+<div style="margin-top:var(--space-5);aspect-ratio:16/9;background:var(--surface-sunken);border:1px solid var(--rule);display:grid;place-items:center"><span style="font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--text-muted)">Map embed</span></div>
+</div>
+</div>
+</section>
+
+<sc-if value="{{ hasFaqs }}" hint-placeholder-val="{{ true }}">
+<section style="background:var(--surface-sunken)">
+<div style="max-width:880px;margin:0 auto;padding:var(--space-9) var(--page-gutter)">
+<dc-import name="SectionHeader" eyebrow="Before you come" title="Questions" hint-size="100%,130px"></dc-import>
+<div style="margin-top:var(--space-6)"><dc-import name="Accordion" items="{{ e.faqs }}" hint-size="100%,260px"></dc-import></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ canBook }}" hint-placeholder-val="{{ true }}">
+<section style="max-width:760px;margin:0 auto;padding:var(--space-9) var(--page-gutter);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--space-5)">
+<dc-import name="SectionHeader" align="center" title="Places are limited." intro="{{ bookLine }}" hint-size="100%,200px"></dc-import>
+<dc-import name="Button" label="{{ e.bookingLabel }}" href="{{ e.bookingUrl }}" hint-size="240px,48px"></dc-import>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;data&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;SiteData&quot;},&quot;eventId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;advent-retreat-2026&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const d = this.props.data || { EVENTS: [], PAST_IDS: [] };
+    const e = d.EVENTS.find(x => x.id === this.props.eventId) || d.EVENTS[0] || {};
+    const past = (d.PAST_IDS || []).includes(e.id);
+    return {
+      e, past, hasAgenda: !!(e.agenda && e.agenda.length), hasFaqs: !!(e.faqs && e.faqs.length),
+      canBook: !!e.bookingUrl && !past,
+      bookLine: 'Questions before you book? Email ' + (e.contact || 'encounter@carmelite.org.uk') + '.',
+    };
+  }
+}
+</script>
+</body>
+</html>

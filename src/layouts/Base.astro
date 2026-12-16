@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const {
+  title = 'Carmelite Encounter',
+  description = 'The Discalced Carmelite mission for young adults and vocations in the UK and Ireland.',
+} = Astro.props;
+const fullTitle = title === 'Carmelite Encounter' ? title : `${title} · Carmelite Encounter`;
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/shield.png" type="image/png" />
+  </head>
+  <body>
+    <div class="shell">
+      <div style="position:sticky;top:0;z-index:30">
+        <SiteHeader />
+      </div>
+      <main>
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>

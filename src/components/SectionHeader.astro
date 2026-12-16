@@ -1,0 +1,9 @@
+---
+const { eyebrow = '', title = '', intro = '', tone = 'light', align = 'left', wide = false } = Astro.props;
+const cls = ['section-head', tone === 'dark' ? 'is-dark' : '', align === 'center' || tone === 'dark' ? 'is-center' : '', wide ? 'is-wide' : ''].filter(Boolean).join(' ');
+---
+<div class={cls}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 class="display display-2">{title}</h2>
+  {intro && <p class="intro" set:html={intro} />}
+</div>

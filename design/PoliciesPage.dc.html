@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/styles.css">
+<script src="_ds/carmelite-design-system-4f17b973-aa89-4446-83ce-a2a0dfaad1df/_ds_bundle.js"></script>
+</helmet>
+<div data-screen-label="Policies">
+<section style="max-width:1180px;margin:0 auto;padding:var(--space-9) var(--page-gutter) var(--space-7)">
+<p style="margin:0 0 var(--space-4);font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;color:var(--label)">Policies</p>
+<h1 style="margin:0;max-width:18ch;font-family:var(--font-display);font-style:italic;font-weight:300;font-size:var(--display-1);line-height:var(--display-1-lh);color:var(--text-heading)">Keeping everyone safe.</h1>
+</section>
+<section style="max-width:1180px;margin:0 auto;padding:0 var(--page-gutter) var(--space-8)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0;background:var(--surface-dark);color:var(--text-on-dark-muted)">
+<div style="padding:var(--space-7) var(--space-6)">
+<p style="margin:0 0 var(--space-3);font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label-on-dark)">Safeguarding statement</p>
+<p style="margin:0;font-family:var(--font-display);font-style:italic;font-size:var(--display-3);line-height:var(--display-3-lh);color:var(--text-on-dark)">[Placeholder safeguarding statement — the Province’s commitment to the safety and wellbeing of everyone who takes part in Encounter.]</p>
+<p style="margin:var(--space-4) 0 0;font-size:var(--body-sm);line-height:var(--body-sm-lh)">If someone is in immediate danger, call 999 (UK) or 112 (Ireland).</p>
+</div>
+<div style="padding:var(--space-7) var(--space-6);border-left:1px solid var(--rule-on-dark)">
+<p style="margin:0 0 var(--space-3);font-family:var(--font-display);font-size:var(--label-size-sm);letter-spacing:var(--label-tracking-sm);text-transform:uppercase;color:var(--label-on-dark)">To raise a concern, contact</p>
+<p style="margin:0;font-family:var(--font-display);font-size:32px;line-height:1.15;color:var(--text-on-dark)">{{ sg.name }}</p>
+<p style="margin:4px 0 var(--space-4);font-size:var(--body-sm)">{{ sg.role }}</p>
+<p style="margin:0;font-size:var(--body);color:var(--text-on-dark)">{{ sg.email }}</p>
+<p style="margin:0;font-size:var(--body);color:var(--text-on-dark)">{{ sg.phone }}</p>
+</div>
+</div>
+</section>
+<section style="max-width:1180px;margin:0 auto;padding:0 var(--page-gutter) var(--space-9)">
+<div style="padding:var(--space-5) 0;border-top:1px solid var(--rule-strong)"><dc-import name="FilterChips" options="{{ cats }}" value="{{ cat }}" on-change="{{ setCat }}" hint-size="100%,40px"></dc-import></div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<div style="margin-top:var(--space-7)">
+<p style="margin:0;padding-bottom:var(--space-3);border-bottom:1px solid var(--rule-strong);font-family:var(--font-display);font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;color:var(--label)">{{ g.cat }}</p>
+<sc-for list="{{ g.items }}" as="p"><dc-import name="PolicyRow" policy="{{ p }}" hint-size="100%,110px"></dc-import></sc-for>
+</div>
+</sc-for>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;data&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;SiteData&quot;}}">
+class Component extends DCLogic {
+  state = { cat: 'All' };
+  renderVals() {
+    const d = this.props.data || { POLICIES: [], POLICY_CATEGORIES: [], SAFEGUARDING: {} };
+    const { cat } = this.state;
+    const groups = d.POLICY_CATEGORIES.filter(c => cat === 'All' || c === cat).map(c => ({ cat: c, items: d.POLICIES.filter(p => p.cat === c) }));
+    return { sg: d.SAFEGUARDING, cats: d.POLICY_CATEGORIES, cat, setCat: (c) => this.setState({ cat: c }), groups };
+  }
+}
+</script>
+</body>
+</html>
