@@ -1,0 +1,135 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  schedule:
+    # 04:00 UTC, so dated events can move to "past" without a content edit.
+    - cron: "0 4 * * *"
+
+jobs:
+  production:
+    name: Production build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: production-release
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Zip the site
+        run: |
+          set -euo pipefail
+          ( cd dist && zip -r --quiet ../site.zip . )
+          python3 - <<'PY'
+          import zipfile
+          names = [name for name in zipfile.ZipFile("site.zip").namelist() if not name.endswith("/")]
+          root_index = {"index.html", "./index.html"}
+          if not root_index.intersection(names):
+              raise SystemExit("site.zip must contain index.html at the archive root")
+          if any(name.startswith("dist/") or name.startswith("./dist/") for name in names):
+              raise SystemExit("site.zip must not wrap the files in a dist folder")
+          print(f"site.zip: {len(names)} files")
+          PY
+          sha256sum site.zip > site.zip.sha256
+
+      - name: Compute version
+        run: |
+          set -euo pipefail
+          # Hash of the sorted per-file hashes. File timestamps stay out of it,
+          # so an unchanged dist/ keeps the same version on the next run.
+          find dist -type f -print0 \
+            | sort -z \
+            | xargs -0 sha256sum \
+            | LC_ALL=C sort \
+            | sha256sum \
+            | awk '{print $1}' \
+            > version.txt
+
+      - name: Publish release when the site changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view --json tagName >/dev/null 2>&1 \
+            && gh release download --pattern version.txt --output previous-version.txt --clobber \
+            && cmp -s version.txt previous-version.txt; then
+            echo "Site contents unchanged. Skipping release."
+            exit 0
+          fi
+
+          gh release create "build-${GITHUB_RUN_NUMBER}" \
+            site.zip \
+            site.zip.sha256 \
+            version.txt \
+            --latest \
+            --title "build-${GITHUB_RUN_NUMBER}" \
+            --notes "Production build of the site."
+
+          mapfile -t old_tags < <(
+            gh release list --limit 100 --json tagName,createdAt \
+              --jq 'sort_by(.createdAt) | reverse | .[10:] | .[].tagName'
+          )
+          for tag in "${old_tags[@]}"; do
+            gh release delete "$tag" --yes --cleanup-tag
+          done
+
+  preview:
+    name: Preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: /encounter-website/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
