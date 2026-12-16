@@ -1,8 +1,9 @@
 ---
 import { isExternal, siteHref } from '../lib/site.js';
+import { url } from '../lib/url.js';
 
 const { label = 'Button', href = '#', variant = 'primary', block = false, type, download = false } = Astro.props;
-const resolved = siteHref(href);
+const resolved = url(siteHref(href));
 const external = isExternal(resolved);
 const arrow = external ? '↗' : '→';
 const cls = ['btn', `btn-${variant}`, block ? 'btn-block' : ''].filter(Boolean).join(' ');

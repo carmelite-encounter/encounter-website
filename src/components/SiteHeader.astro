@@ -1,13 +1,14 @@
 ---
 import Button from './Button.astro';
 import { NAV, activeSection } from '../lib/site.js';
+import { url } from '../lib/url.js';
 
 const active = activeSection(Astro.url.pathname);
 ---
 <header class="site-header">
   <div class="site-header-bar">
-    <a class="brand" href="/">
-      <img src="/shield.png" alt="Discalced Carmelites" />
+    <a class="brand" href={url('/')}>
+      <img src={url('/shield.png')} alt="Discalced Carmelites" />
       <span style="display:flex;flex-direction:column;line-height:1">
         <span class="brand-name">Carmelite Encounter</span>
         <span class="brand-kicker"><span>Young adults &amp; vocations</span><span class="brand-place">UK &amp; Ireland</span></span>
@@ -15,7 +16,7 @@ const active = activeSection(Astro.url.pathname);
     </a>
     <nav class="site-nav-desktop" aria-label="Primary">
       {NAV.map((item) => (
-        <a class:list={['nav-link', item.key === active && 'is-active']} href={item.href}>{item.label}</a>
+        <a class:list={['nav-link', item.key === active && 'is-active']} href={url(item.href)}>{item.label}</a>
       ))}
       <span class="nav-cta"><Button label="Get in touch" href="/contact" /></span>
     </nav>
@@ -23,7 +24,7 @@ const active = activeSection(Astro.url.pathname);
   </div>
   <nav id="mobile-nav" class="site-nav-mobile" aria-label="Mobile" data-mobile-nav>
     {NAV.map((item) => (
-      <a class:list={['mobile-link', item.key === active && 'is-active']} href={item.href}>{item.label}</a>
+      <a class:list={['mobile-link', item.key === active && 'is-active']} href={url(item.href)}>{item.label}</a>
     ))}
     <div class="mobile-cta"><Button label="Get in touch" href="/contact" block /></div>
   </nav>

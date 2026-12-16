@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import QuoteBlock from '../components/QuoteBlock.astro';
 import { HELP_PATHS } from '../lib/site.js';
+import { url } from '../lib/url.js';
 ---
 <Base>
   <section class="hero">
-    <img class="hero-photo" src="/teresa-avila.jpg" alt="" />
+    <img class="hero-photo" src={url('/teresa-avila.jpg')} alt="" />
     <div class="hero-shade"></div>
     <div class="hero-copy">
       <p class="on-dark-kicker">Welcome</p>
@@ -37,7 +38,7 @@ import { HELP_PATHS } from '../lib/site.js';
       <p class="eyebrow">How can we help?</p>
       <div class="help-grid">
         {HELP_PATHS.map((path) => (
-          <a class="help-card" href={path.href}>
+          <a class="help-card" href={url(path.href)}>
             <span class="help-title">{path.title}</span>
             <span class="help-body">{path.body}</span>
           </a>

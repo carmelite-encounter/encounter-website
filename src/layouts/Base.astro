@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { url } from '../lib/url.js';
 
 const {
   title = 'Carmelite Encounter',
@@ -10,13 +11,13 @@ const {
 const fullTitle = title === 'Carmelite Encounter' ? title : `${title} · Carmelite Encounter`;
 ---
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" style={`--dark-ground: url('${url('/dark-ground.svg')}')`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/shield.png" type="image/png" />
+    <link rel="icon" href={url('/shield.png')} type="image/png" />
   </head>
   <body>
     <div class="shell">

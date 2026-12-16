@@ -573,7 +573,7 @@ section[id] { scroll-margin-top: 148px; }
 
 .quote-dark {
   margin: 0;
-  background: var(--surface-dark) url("/dark-ground.svg") center/cover;
+  background: var(--surface-dark) var(--dark-ground) center/cover;
   font-family: var(--font-text);
 }
 .quote-dark blockquote, .quote-light blockquote { margin: 0; text-wrap: pretty; }
@@ -628,7 +628,7 @@ section[id] { scroll-margin-top: 148px; }
 }
 .pathway:hover { background: var(--surface-raised); }
 .pathway-title { font-family: var(--font-display); font-size: 20px; line-height: 1.25; color: var(--text-heading); }
-.band { background: var(--surface-dark) url("/dark-ground.svg") center/cover; color: var(--text-on-dark-muted); }
+.band { background: var(--surface-dark) var(--dark-ground) center/cover; color: var(--text-on-dark-muted); }
 .band-inner { max-width: 1180px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) var(--page-gutter); }
 .steps {
   list-style: none;
@@ -827,7 +827,7 @@ button.cal-event {
 .event-contact a { color: var(--link); }
 
 .dark-hero {
-  background: var(--surface-dark) url("/dark-ground.svg") center/cover;
+  background: var(--surface-dark) var(--dark-ground) center/cover;
   font-family: var(--font-text);
 }
 .dark-hero-grid {
@@ -1117,7 +1117,7 @@ button.cal-event {
   position: relative;
   display: grid;
   min-height: 600px;
-  background: var(--surface-dark) url("/dark-ground.svg") center/cover;
+  background: var(--surface-dark) var(--dark-ground) center/cover;
 }
 .vocation-hero-inner {
   align-self: center;

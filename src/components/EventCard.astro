@@ -1,8 +1,9 @@
 ---
 import { eventCost, eventPlace } from '../lib/site.js';
+import { url } from '../lib/url.js';
 
 const { event, layout = 'card', past = false } = Astro.props;
-const href = `/events#${event.id}`;
+const href = url(`/events#${event.id}`);
 const place = eventPlace(event);
 const cost = eventCost(event);
 const cta = past ? 'View' : 'Details';
@@ -22,7 +23,7 @@ const cta = past ? 'View' : 'Details';
 ) : (
   <a class="event-card" href={href}>
     <div class="event-media">
-      {event.image && <img src={event.image} alt="" />}
+      {event.image && <img src={url(event.image)} alt="" />}
       <span class="event-type">{event.type}</span>
     </div>
     <div class="event-body">

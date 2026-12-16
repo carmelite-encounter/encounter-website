@@ -62,6 +62,7 @@ const calendarEvents = EVENTS.map((event) => ({
 </Base>
 
 <script>
+  import { url } from '../../lib/url.js';
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const root = document.querySelector('[data-events]');
   const dataEl = document.getElementById('events-json');
@@ -79,10 +80,13 @@ const calendarEvents = EVENTS.map((event) => ({
     const detail = root.querySelector('[data-detail]');
 
     const bookHref = (event) => {
-      const url = event.bookingUrl;
-      if (!url || url === '#') return '/contact';
-      if (url.startsWith('#/')) return `/${url.slice(2)}`;
-      return url;
+      const booking = event.bookingUrl;
+      if (!booking || booking === '#') return url('/contact');
+      if (booking.startsWith('#/')) {
+        const rest = booking.slice(2);
+        return url(rest ? `/${rest}` : '/');
+      }
+      return url(booking);
     };
     const whereOf = (event) => {
       if (event.online) return ['Online'];

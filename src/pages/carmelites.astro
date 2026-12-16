@@ -4,10 +4,11 @@ import SectionHeader from '../components/SectionHeader.astro';
 import QuoteBlock from '../components/QuoteBlock.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import { CARMELITE_NAV, DAY, HOUSE_CARDS, RESOURCE_TYPES, RESOURCES } from '../lib/site.js';
+import { url } from '../lib/url.js';
 ---
 <Base title="Carmelites" description="The story, charism, houses and saints of the Discalced Carmelites in Britain and Ireland.">
   <section class="hero">
-    <img class="hero-photo" src="/teresa-avila.jpg" alt="" />
+    <img class="hero-photo" src={url('/teresa-avila.jpg')} alt="" />
     <div class="hero-shade"></div>
     <div class="hero-copy">
       <p class="on-dark-kicker">The Discalced Carmelites</p>
@@ -18,7 +19,7 @@ import { CARMELITE_NAV, DAY, HOUSE_CARDS, RESOURCE_TYPES, RESOURCES } from '../l
 
   <nav class="subnav" aria-label="On this page">
     <div class="subnav-inner">
-      {CARMELITE_NAV.map((item) => <a href={`#${item.id}`}>{item.label}</a>)}
+      {CARMELITE_NAV.map((item) => <a href={url(`#${item.id}`)}>{item.label}</a>)}
     </div>
   </nav>
 
@@ -81,7 +82,7 @@ import { CARMELITE_NAV, DAY, HOUSE_CARDS, RESOURCE_TYPES, RESOURCES } from '../l
         </li>
       ))}
     </ol>
-    <p class="day-next">Those who are discerning consecrated life may visit our <a href="/vocations">Vocations page</a> to learn more.</p>
+    <p class="day-next">Those who are discerning consecrated life may visit our <a href={url('/vocations')}>Vocations page</a> to learn more.</p>
   </section>
 
   <section id="houses" class="sunken">
@@ -91,7 +92,7 @@ import { CARMELITE_NAV, DAY, HOUSE_CARDS, RESOURCE_TYPES, RESOURCES } from '../l
         {HOUSE_CARDS.map((house) => (
           <div class="house-card">
             <div class="house-photo">
-              <img src={house.image} alt={house.alt} />
+              <img src={url(house.image)} alt={house.alt} />
             </div>
             <div style="padding:var(--space-5)">
               <p class="house-name">{house.name}</p>

@@ -165,7 +165,16 @@ export function isExternal(href) {
   return /^https?:\/\//.test(href || '');
 }
 
+function sitePath(pathname) {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  if (!base) return pathname || '/';
+  if (pathname === base || pathname === `${base}/`) return '/';
+  if (pathname.startsWith(`${base}/`)) return pathname.slice(base.length) || '/';
+  return pathname || '/';
+}
+
 export function activeSection(pathname) {
+  pathname = sitePath(pathname);
   if (pathname === '/') return 'home';
   if (pathname.startsWith('/events')) return 'events';
   if (pathname.startsWith('/carmelites')) return 'carmelites';

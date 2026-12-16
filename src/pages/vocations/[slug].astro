@@ -7,6 +7,7 @@ import Accordion from '../../components/Accordion.astro';
 import EventCard from '../../components/EventCard.astro';
 import ResourceCard from '../../components/ResourceCard.astro';
 import { CONTACT, EVENTS, RESOURCES, STAGES, STORIES, VOCATION_FAQS, VOCATION_PAGES, isPast } from '../../lib/site.js';
+import { url } from '../../lib/url.js';
 
 const [ukEmail, ieEmail] = CONTACT.vocationsEmails;
 
@@ -22,12 +23,12 @@ const resources = RESOURCES.filter((resource) => ['Books', 'Articles'].includes(
 ---
 <Base title={current.title} description={`${current.title} — vocation discernment with the Discalced Carmelites.`}>
   <section class="wrap wrap-narrow" style="padding:var(--space-7) var(--page-gutter) 0">
-    <a class="back-link quiet" href="/vocations">← Vocations</a>
+    <a class="back-link quiet" href={url('/vocations')}>← Vocations</a>
     <nav class="chips" aria-label="Vocations pages" style="margin-top:var(--space-5)">
       {VOCATION_PAGES.map((page) => (
         page.key === current.key
           ? <span class="chip is-on">{page.title}</span>
-          : <a class="chip" href={`/vocations/${page.key}`}>{page.title}</a>
+          : <a class="chip" href={url(`/vocations/${page.key}`)}>{page.title}</a>
       ))}
     </nav>
     <p class="eyebrow" style="margin:var(--space-8) 0 var(--space-4)">Vocations</p>

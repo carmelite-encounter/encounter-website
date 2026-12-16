@@ -1,6 +1,7 @@
 ---
 import Button from './Button.astro';
 import { eventFacts } from '../lib/site.js';
+import { url } from '../lib/url.js';
 
 const { event, past = false } = Astro.props;
 const facts = eventFacts(event);
@@ -10,7 +11,7 @@ const canBook = !!event.bookingUrl && !past;
 <section class="dark-hero">
   <div class="dark-hero-grid">
     <div style="display:flex;flex-direction:column">
-      <a class="back-link" href="/events">← All events</a>
+      <a class="back-link" href={url('/events')}>← All events</a>
       <p class="on-dark-kicker" style="margin-top:var(--space-7)">{event.type}</p>
       <span class="gold-rule"></span>
       <h1>{event.title}</h1>
@@ -19,7 +20,7 @@ const canBook = !!event.bookingUrl && !past;
     </div>
     <div style="display:flex;flex-direction:column;gap:var(--space-5)">
       <div style="aspect-ratio:3/2;background:var(--dark-1);overflow:hidden">
-        {event.image && <img src={event.image} alt="" style="width:100%;height:100%;object-fit:cover;display:block" />}
+        {event.image && <img src={url(event.image)} alt="" style="width:100%;height:100%;object-fit:cover;display:block" />}
       </div>
       <dl class="facts">
         {facts.map((fact) => (

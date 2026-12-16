@@ -1,6 +1,9 @@
 ---
+import { url } from '../lib/url.js';
+
 const { policy } = Astro.props;
 const ready = policy.href && policy.href !== '#';
+const href = url(policy.href);
 ---
 <div class="policy">
   <div style="display:flex;flex-direction:column;gap:4px">
@@ -14,12 +17,12 @@ const ready = policy.href && policy.href !== '#';
     </span>
     <span class="policy-links">
       {ready ? (
-        <a class="text-link" href={policy.href}>View</a>
+        <a class="text-link" href={href}>View</a>
       ) : (
         <span class="text-link" style="color:var(--text-muted);cursor:default">View</span>
       )}
       {ready ? (
-        <a class="pdf-link" href={policy.href} download>PDF ↓</a>
+        <a class="pdf-link" href={href} download>PDF ↓</a>
       ) : (
         <span class="pdf-link" style="opacity:.55;cursor:default" title="PDF not yet published">PDF ↓</span>
       )}

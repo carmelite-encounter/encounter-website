@@ -1,13 +1,15 @@
 ---
+import { url } from '../lib/url.js';
+
 const { member } = Astro.props;
 ---
-<a class="member-card" href={`/members/${member.id}`}>
+<a class="member-card" href={url(`/members/${member.id}`)}>
   <div class="member-photo">
     {member.photo ? (
-      <img src={member.photo} alt={member.name} />
+      <img src={url(member.photo)} alt={member.name} />
     ) : (
       <span class="photo-fallback">
-        <img src="/shield.png" alt="" />
+        <img src={url('/shield.png')} alt="" />
         <span class="kicker">Photo</span>
       </span>
     )}

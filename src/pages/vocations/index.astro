@@ -2,13 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import { CONTACT } from '../../lib/site.js';
+import { url } from '../../lib/url.js';
 
 const [ukEmail, ieEmail] = CONTACT.vocationsEmails;
 const phoneDigits = CONTACT.vocationsPhone.replace(/\s/g, '');
 ---
 <Base title="Vocations" description="What a vocation is, how consecrated lives differ, and how to talk with Fr Jerome Ituah.">
   <section class="hero">
-    <img class="hero-photo" src="/teresa-avila.jpg" alt="" />
+    <img class="hero-photo" src={url('/teresa-avila.jpg')} alt="" />
     <div class="hero-shade"></div>
     <div class="hero-copy">
       <p class="on-dark-kicker">Vocations</p>
